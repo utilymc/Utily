@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #1f2328; background: #fff; }
+
+.layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+aside { border-right: 1px solid #e5e7eb; padding: 20px 16px; position: sticky; top: 0; height: 100vh; overflow: auto; background: #fafafa; }
+.brand { font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+.langs { display: flex; gap: 6px; margin-bottom: 16px; }
+.langs button { border: 1px solid #d0d7de; background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.langs button.on { background: #1f2328; color: #fff; border-color: #1f2328; }
+nav { display: flex; flex-direction: column; gap: 2px; }
+nav a { color: #1f2328; text-decoration: none; padding: 6px 8px; border-radius: 6px; font-size: 14px; }
+nav a:hover { background: #eef0f2; }
+nav a.on { background: #e7f3e0; color: #2f6b18; font-weight: 600; }
+.note { margin-top: 20px; font-size: 12px; color: #6b7280; line-height: 1.45; }
+
+main { padding: 16px 32px 64px; max-width: 980px; }
+.bar { display: flex; align-items: center; gap: 12px; font-size: 13px; margin-bottom: 8px; }
+.bar .file { font-family: ui-monospace, monospace; color: #6b7280; }
+.bar .ok { color: #2f6b18; font-weight: 600; }
+.bar .warn { color: #b42318; font-weight: 600; }
+.bar label { margin-left: auto; color: #6b7280; display: flex; gap: 4px; align-items: center; }
+.types { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.types span { font-size: 11px; font-family: ui-monospace, monospace; background: #f1f3f5; border-radius: 4px; padding: 2px 6px; color: #495057; }
+.suspicious { background: #fff4f2; border: 1px solid #f3c4bc; border-radius: 6px; padding: 8px 8px 8px 28px; font-size: 12px; }
+.raw { background: #f6f8fa; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; font-size: 12px; white-space: pre-wrap; max-height: 360px; overflow: auto; }
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; }
+}

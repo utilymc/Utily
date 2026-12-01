@@ -1,0 +1,54 @@
+# Utily API
+
+> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with an Ore UI styled menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 9) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
+
+- Java packages: `dev.utily.api`, `dev.utily.api.hud`, `dev.utily.api.ui`, `dev.utily.api.ui.template`, `dev.utily.api.item`, `dev.utily.api.theme`, `dev.utily.api.notify`, `dev.utily.api.tooltip`, `dev.utily.api.keys`, `dev.utily.api.overlay`, `dev.utily.api.world`, `dev.utily.api.search`, `dev.utily.api.index`, `dev.utily.api.inventory`, `dev.utily.api.sandbox`.
+- Entry point: Fabric entrypoint `utily` implementing `dev.utily.api.UtilyPlugin`; or `UtilyApi.get()` after client init.
+- All ids are namespaced with the mod id (`mymod:speed`). Client side only, client thread only.
+- German version of every page: `de/<page>.md`. Full text in one file: `llms-full.txt` (English), `llms-full.de.txt` (German).
+
+## Docs
+
+- [Overview](en/index.md): What the API covers, packages, rules that apply everywhere.
+- [Getting started](en/getting-started.md): Build dependency, the `utily` entrypoint, keeping Utily optional, API revisions.
+- [HUD elements](en/hud.md): HudElement, HudCanvas, element settings (HudSettings / HudOptions), the player's look settings.
+- [Menu pages](en/menu-pages.md): UtilyPage, PageBuilder rows, side panel, sub pages, SimpleScreen, toasts, icons.
+- [Page templates](en/templates.md): Ready-made options (Options, OptionList) and page templates (settings, list, info, dashboard), Pages, page groups.
+- [Mod settings](en/mod-settings.md): How Utily finds and shows other mods' settings.
+- [Addons](en/addons.md): custom.utily.addon in fabric.mod.json, External / Official addon tags, UtilyAddon.
+- [HUD design](en/hud-design.md): HudKit, HudBox, HudBoxElement, HudCardStack, HUD settings API and events (revision 4).
+- [Items](en/items.md): ItemRegistry, drawing items also in the main menu, ItemGrid, ItemPicker, item options (revision 4).
+- [Themes](en/themes.md): ThemeRegistry, Theme, ThemeToken, import/export, text overrides (revision 4).
+- [Registrations](en/registries.md): Screens, dialogs, container overlays, notifications, tooltips, key actions, icons, world marks, search (revision 4).
+- [Utily Index](en/index-api.md): IndexRegistry: every item, block, effect and mob with a picture, ids of every Minecraft version (revision 5).
+- [Screens and navigation](en/screens.md): registerPages, SubPage.up, Up instead of Back (revision 7).
+- [Inventory API](en/inventory-api.md): InventoryRegistry, InventoryView, Stack, ItemQuery, InventoryChange, container memory (revision 9).
+- [Utily Sandbox](en/sandbox.md): Packs from JSON files (formulas, HUD, rules, counters, logs) and SandboxRegistry for mods (revision 6).
+- [Storage & Sync](en/storage.md): Where Utily keeps data, levels Single/Sync/Global, Sync profiles.
+- [Live engine](en/live-engine.md): Switching and adding mods without a restart, mixins at runtime, what needs a restart.
+- [API reference](en/reference.md): Every public type and method, revisions 1 to 9.
+- [FAQ](en/faq.md): Common questions.
+
+## Optional
+
+- [Full documentation, English](llms-full.txt): all English pages in one file.
+- [Full documentation, German](llms-full.de.txt): all German pages in one file.
+- [Overview (German)](de/index.md)
+- [Getting started (German)](de/getting-started.md)
+- [HUD elements (German)](de/hud.md)
+- [Menu pages (German)](de/menu-pages.md)
+- [Page templates (German)](de/templates.md)
+- [Mod settings (German)](de/mod-settings.md)
+- [Addons (German)](de/addons.md)
+- [HUD design (German)](de/hud-design.md)
+- [Items (German)](de/items.md)
+- [Themes (German)](de/themes.md)
+- [Registrations (German)](de/registries.md)
+- [Utily Index (German)](de/index-api.md)
+- [Screens and navigation (German)](de/screens.md)
+- [Inventory API (German)](de/inventory-api.md)
+- [Utily Sandbox (German)](de/sandbox.md)
+- [Storage & Sync (German)](de/storage.md)
+- [Live engine (German)](de/live-engine.md)
+- [API reference (German)](de/reference.md)
+- [FAQ (German)](de/faq.md)

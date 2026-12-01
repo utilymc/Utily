@@ -1,0 +1,15 @@
+# Utily
+
+Utily is a client mod for Minecraft (Fabric): its own Ore UI style menu, a mod manager, a HUD editor, themes and
+tools for every day. This repository holds what is open about it: the release notes Utily shows in the game and the
+wiki with the API documentation for mod developers. The mod's source code is not here.
+
+| Folder | What |
+| --- | --- |
+| [`versions/`](versions/) | Every version: short notes, detailed description, history and banner, in English and German. Utily reads them from here. |
+| [`wiki/`](wiki/) | The wiki: API documentation for mods that build on Utily (`en/`, `de/`), the `llms` files and a local preview. |
+| [`modrinth/`](modrinth/) | Utily's Modrinth page: the description and its pictures. |
+
+Utily is on Modrinth.
+
+Everything here is under the [PolyForm Strict License 1.0.0](LICENSE.md).
