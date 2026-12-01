@@ -1,0 +1,2342 @@
+# Utily API
+
+> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with an Ore UI styled menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 9) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
+
+- Java packages: `dev.utily.api`, `dev.utily.api.hud`, `dev.utily.api.ui`, `dev.utily.api.ui.template`, `dev.utily.api.item`, `dev.utily.api.theme`, `dev.utily.api.notify`, `dev.utily.api.tooltip`, `dev.utily.api.keys`, `dev.utily.api.overlay`, `dev.utily.api.world`, `dev.utily.api.search`, `dev.utily.api.index`, `dev.utily.api.inventory`, `dev.utily.api.sandbox`.
+- Entry point: Fabric entrypoint `utily` implementing `dev.utily.api.UtilyPlugin`; or `UtilyApi.get()` after client init.
+- All ids are namespaced with the mod id (`mymod:speed`). Client side only, client thread only.
+- German version of every page: `de/<page>.md`. Full text in one file: `llms-full.txt` (English), `llms-full.de.txt` (German).
+
+---
+
+<!-- source: en/index.md -->
+
+# Utily API
+
+Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3. It has its own menu in Ore UI style, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Other mods can build on it through the Utily API.
+
+This documentation is for mod developers. It describes API revision 9 (Utily 1.0.0).
+
+## What the API can do
+
+| Area | What you get | Page |
+| --- | --- | --- |
+| HUD | Add HUD elements. Utily positions, scales and saves them, and shows them in its HUD editor and HUD menu. | [HUD elements](hud.md) |
+| HUD settings | Give your element its own settings (switches, sliders, choices, colors, text). Utily shows and saves them. | [HUD elements](hud.md) |
+| Menu pages | Add pages to Utily's menu, with sections, settings rows, a side panel and sub pages. | [Menu pages](menu-pages.md) |
+| Page templates | Build pages from ready-made options and templates (settings, list, info, dashboard), change any part, or mix them with your own code. | [Page templates](templates.md) |
+| Mod settings | Show your mod's settings in Utily's "Mod settings" page. | [Mod settings](mod-settings.md) |
+| Addons | Present your mod as part of Utily. It is listed under Utily and its parts carry an addon tag. | [Addons](addons.md) |
+| Notifications | Show an Ore-styled toast, or cards in Utily's notification feed on the HUD. | [Registrations](registries.md) |
+| HUD design | Build HUD elements from panels, cards, text, items, progress bars and badges that follow the player's theme. Read and change every HUD setting, get events. | [HUD design](hud-design.md) |
+| Items | Draw any item in the HUD and in pages, also in the main menu; item grids and an item picker. | [Items](items.md) |
+| Themes | Read the theme's colors, add themes and theme tokens. Players pick and edit themes and change texts. | [Themes](themes.md) |
+| Utily Index | Every item, block, effect and mob of the game with a picture, and the Minecraft versions every vanilla id exists in. | [Utily Index](index-api.md) |
+| Registrations | Screens, dialogs, container overlays, tooltips, key actions, icons, world marks and search results. | [Registrations](registries.md) |
+| Screens | Screens laid out like Utily's menu, opened from the game, with "Up" back into the menu. | [Screens and navigation](screens.md) |
+| Inventory | Read the player's inventory and the open menu, item queries, changes with a reason, the container memory. | [Inventory API](inventory-api.md) |
+| Sandbox | Give players' JSON packs values and events of your mod. | [Utily Sandbox](sandbox.md) |
+
+## Pages
+
+1. [Getting started](getting-started.md): dependency, entrypoint, first HUD element.
+2. [HUD elements](hud.md): `HudElement`, `HudCanvas`, `HudSettings`, `HudOptions`.
+3. [Menu pages](menu-pages.md): `UtilyPage`, `PageBuilder`, `SidePanel`, `SubPage`, `SimpleScreen`.
+4. [Page templates](templates.md): `Options`, `OptionList`, `SettingsTemplate`, `ListTemplate`, `InfoTemplate`, `DashboardTemplate`, `Pages`.
+5. [Mod settings](mod-settings.md): how Utily finds and shows other mods' settings.
+6. [Addons](addons.md): `custom.utily.addon` in `fabric.mod.json`, `UtilyAddon`.
+7. [HUD design](hud-design.md): `HudKit`, `HudBox`, `HudBoxElement`, `HudCardStack`, HUD settings API and events.
+8. [Items](items.md): `ItemRegistry`, `ItemGrid`, `ItemPicker`, item options.
+9. [Themes](themes.md): `ThemeRegistry`, `Theme`, `ThemeToken`, texts.
+10. [Registrations](registries.md): screens, dialogs, overlays, notifications, tooltips, keys, icons, world marks, search.
+11. [Utily Index](index-api.md): `IndexRegistry`, pictures, ids of every version.
+12. [Screens and navigation](screens.md): `registerPages`, `SubPage.up`, Up instead of Back.
+13. [Inventory API](inventory-api.md): `InventoryRegistry`, `InventoryView`, `Stack`, `ItemQuery`, `InventoryChange`, container memory.
+14. [Utily Sandbox](sandbox.md): packs from JSON files, and `SandboxRegistry` for mods.
+15. [Storage & Sync](storage.md): where Utily keeps data, levels, Sync profiles.
+16. [Live engine](live-engine.md): switching and adding mods without a restart, what needs one.
+17. [API reference](reference.md): every public type and method in one place.
+18. [FAQ](faq.md)
+
+## Packages
+
+| Package | Contents |
+| --- | --- |
+| `dev.utily.api` | `UtilyApi`, `UtilyPlugin`, `UtilyAddon`, `Registration` |
+| `dev.utily.api.hud` | `HudRegistry`, `HudElement`, `HudCanvas`, `HudSettings`, `HudOptions`, `HudAnchor`, `HudKit`, `HudBox`, `HudBoxElement`, `HudAnim`, `HudCardStack`, `HudElementSettings`, `HudEvent`, `HudVisibility`, `HudMenu`, `HudText` |
+| `dev.utily.api.ui` | `UiRegistry`, `UtilyPage`, `Pages`, `PageBuilder`, `SidePanel`, `SubPage`, `SimpleScreen`, `Dialogs`, `ScreenContext`, `Icon`, `IconRegistry` |
+| `dev.utily.api.item` | `ItemRegistry`, `ItemInfo` |
+| `dev.utily.api.index` | `IndexRegistry` (`Kind`, `Entry`, `Progress`, `CustomItem`) |
+| `dev.utily.api.inventory` | `InventoryRegistry`, `InventoryView`, `ContainerView`, `Stack`, `ItemQuery`, `InventoryChange` |
+| `dev.utily.api.sandbox` | `SandboxRegistry` |
+| `dev.utily.api.theme` | `ThemeRegistry`, `Theme`, `ThemeToken` |
+| `dev.utily.api.notify` | `NotificationRegistry`, `Notification` |
+| `dev.utily.api.tooltip` | `TooltipRegistry`, `TooltipLine` |
+| `dev.utily.api.keys` | `KeyRegistry` |
+| `dev.utily.api.overlay` | `ContainerOverlayRegistry` |
+| `dev.utily.api.world` | `WorldMarkers` |
+| `dev.utily.api.search` | `SearchRegistry` |
+| `dev.utily.api.ui.template` | `Option`, `Options`, `OptionList`, `SettingsTemplate`, `ListTemplate`, `InfoTemplate`, `DashboardTemplate` |
+
+Widgets used by `PageBuilder` live in `dev.utily.ui.widget` (for example `Button`, `Toggle`, `Slider`). Icons are the enum `dev.utily.ui.ore.Icons`, colors are constants in `dev.utily.ui.ore.Ore`.
+
+## Rules that apply everywhere
+
+- Utily runs on the client only. Call the API on the client thread.
+- Use your mod id as the namespace of every id: `mymod:speed`, `mymod:settings`. Utily uses the namespace to find the mod a HUD element or page belongs to.
+- Labels of HUD settings and the title of `text(...)` and `lines(...)` HUD elements may be translation keys. Utily translates them when the language has the key.
+- Utily is optional for your mod if you only touch its classes from your `utily` entrypoint class. See [Getting started](getting-started.md).
+
+---
+
+<!-- source: en/getting-started.md -->
+
+# Getting started
+
+This page sets up a mod that uses the Utily API and adds a first HUD element.
+
+## 1. Add Utily to your build
+
+Utily is not published to a Maven repository at the moment. Compile against the Utily jar for your Minecraft version:
+
+1. Put the jar into a `libs` folder of your project, for example `libs/utily-fabric-26.3-1.0.0.jar`.
+2. Add it as a compile-only mod dependency in `build.gradle`:
+
+```groovy
+dependencies {
+    modCompileOnly files("libs/utily-fabric-26.3-1.0.0.jar")
+}
+```
+
+To test in your development client, also put the jar into `run/mods`, or use `modLocalRuntime files(...)` with the same path.
+
+The API classes are in the main Utily jar (packages `dev.utily.api`, `dev.utily.api.hud` and `dev.utily.api.ui`).
+
+## 2. Declare the entrypoint
+
+Utily calls every entrypoint named `utily` once the game has finished loading. Translations are ready at that point. Add it to your `fabric.mod.json`:
+
+```json
+{
+  "entrypoints": {
+    "utily": ["com.example.mymod.MyUtilyPlugin"]
+  },
+  "suggests": {
+    "utily": "*"
+  }
+}
+```
+
+Use `suggests` when your mod works without Utily. Use `depends` when it needs Utily.
+
+## 3. Write the plugin class
+
+```java
+package com.example.mymod;
+
+import dev.utily.api.UtilyApi;
+import dev.utily.api.UtilyPlugin;
+
+public final class MyUtilyPlugin implements UtilyPlugin {
+    @Override
+    public void onUtilyInit(UtilyApi api) {
+        api.hud().text("mymod:speed", "Speed", () -> "Speed: " + MyMod.speed());
+    }
+}
+```
+
+The element shows up in Utily's HUD menu under "External elements" and in the HUD editor. The player can move it, scale it and switch it off. Utily saves all of that.
+
+## Keeping Utily optional
+
+Fabric only loads the classes of a `utily` entrypoint when Utily asks for them, and Utily only does that when it is installed. Keep every reference to Utily classes inside your plugin class (or classes only it uses). Then your mod still loads without Utily.
+
+If you need the API at another time, check first that Utily is loaded:
+
+```java
+if (FabricLoader.getInstance().isModLoaded("utily")) {
+    UtilyApi.get().toast("My mod", "Ready");
+}
+```
+
+`UtilyApi.get()` works after Utily's client initializer has run.
+
+## API revision
+
+`api.revision()` returns the API revision. It grows when calls are added.
+
+| Revision | Added |
+| --- | --- |
+| 1 | HUD elements, menu pages, toasts, side panel |
+| 2 | HUD element settings and look (`HudSettings`, `HudOptions`, `HudCanvas.Style`), addons (`UtilyAddon`, `api.addons()`), sub pages (`SubPage`), `PageBuilder.split` |
+| 3 | Page groups and page options (`UtilyPage.group`, `visible`, `badge`, `tooltip`, `onOpen`, `onClose`, `UiRegistry.group`), `Pages`, option and page templates (`dev.utily.api.ui.template`) |
+| 4 | Themes (`api.themes()`), HUD design (`HudKit`, `HudBox`, `HudBoxElement`, `HudCardStack`), HUD settings API and events (`settings(id)`, `onChange`), items (`api.items()`, `ItemGrid`, `ItemPicker`), screens and dialogs (`registerPages`, `registerScreen`, `open`, `Dialogs`), container overlays, notifications, tooltips, key actions, icons, world marks, search, option kinds `secret`, `item`, `key`, `list` |
+| 5 | Utily Index (`api.index()`), `Gfx.itemLive`, `effectLive`, `entityLive`, a page in a category's content area (`UiRegistry.groupPage`), sidebar categories (`SubPage.group`, `itemAlone`), `PageBuilder.fill` |
+| 6 | Sandbox values and events (`api.sandbox()`) |
+| 7 | "Up" for registered screens (`SubPage.up`) |
+| 8 | Items of servers in Utily Index (`IndexRegistry.Kind.CUSTOM`, `customItems()`) |
+| 9 | HUD update: `HudElement.visibility`, `menu`, `command`; element colors (`HudCanvas.Style`, `HudKit.main`, `second`, `color`, `rich`), `HudText` markup, theme HUD color tags; `HudBox.rich`, `bar`, `stack`, `grid`, `icon`, `when`; the inventory (`api.inventory()`, changes, container memory), `ItemGrid.stacks`, `SectionBuilder.stacks` |
+| 10 | Server items: only items with a model of their own, kept per server across pack changes; `CustomItem.model`, `customModelData`, `seenIn` |
+
+Check the revision before you use newer calls if your mod should also run with older Utily versions:
+
+```java
+if (api.revision() >= 2) {
+    // HudSettings, UtilyAddon, SubPage ...
+}
+```
+
+## Next steps
+
+- [HUD elements](hud.md): custom drawing and settings for your element.
+- [Menu pages](menu-pages.md): a page of your own in Utily's menu.
+- [Addons](addons.md): list your mod as a Utily addon.
+
+---
+
+<!-- source: en/hud.md -->
+
+# HUD elements
+
+A HUD element is something Utily draws on the in-game HUD. Utily handles position, size, visibility and look. The player changes them in the HUD editor and in the HUD page of Utily's menu, and Utily saves them (see [Storage & Sync](storage.md)).
+
+## Simple text
+
+For text you only need a supplier:
+
+```java
+// one line in an Ore panel; an empty string hides it
+api.hud().text("mymod:speed", "Speed", () -> "Speed: " + speed());
+
+// several lines in one panel; an empty list hides it
+api.hud().lines("mymod:stats", "Stats", () -> List.of("Kills: " + kills(), "Deaths: " + deaths()));
+```
+
+The title is shown in the HUD menu and the editor. It may be a translation key. While the text is empty, the editor shows the title in its place. Both calls return the registered `HudElement`.
+
+## Custom elements
+
+Implement `HudElement` for anything else and register it with `api.hud().register(element)`:
+
+```java
+public final class CompassHud implements HudElement {
+    @Override public String id() { return "mymod:compass"; }
+    @Override public String title() { return "Compass"; }
+    @Override public int width() { return 60; }
+    @Override public int height() { return 14; }
+
+    @Override
+    public void render(HudCanvas c) {
+        c.panel(0, 0, width(), height());
+        c.text(direction(), 4, 3);
+    }
+}
+```
+
+Draw with the top-left corner at (0, 0). Utily moves and scales the drawing to where the player put the element. `width()` and `height()` are the size before the player's scale.
+
+### Methods of HudElement
+
+| Method | Default | Meaning |
+| --- | --- | --- |
+| `String id()` | required | Unique id with your mod id as namespace: `mymod:compass`. |
+| `String title()` | required | Name in the HUD menu and the editor. |
+| `int width()`, `int height()` | required | Size in GUI pixels before scaling. |
+| `void render(HudCanvas canvas)` | required | Draws the element. |
+| `boolean hasContent()` | `true` | `false` hides the element for now. The editor still shows it. |
+| `HudAnchor defaultAnchor()` | `TOP_LEFT` | Where the element sits before the player moves it. |
+| `int defaultX()`, `int defaultY()` | `4`, `4` | Distance from the anchored edge, measured inwards. Ignored on a centered axis. |
+| `boolean enabledByDefault()` | `true` | Whether the element is visible before the player decides. |
+| `void settings(HudSettings settings)` | nothing | Declares the element's own settings, see below. |
+| `String owner()` | namespace of `id()` | Mod the element belongs to. |
+| `HudVisibility visibility()` | `null` (the player's global choice) | Whether it shows with the chat, an inventory or another menu open. Since revision 9. |
+| `Look look()` | everything | Which look settings the player gets; `Look.withDefaults(style)` gives your element default colors. |
+| `HudMenu menu()` | `null` | Makes it an inventory element, see below. Since revision 9. |
+| `String command()` | `null` | With `menu()`: a click runs this command, see below. Since revision 9. |
+
+### Where elements can be
+
+`HudAnchor` has nine values: `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `CENTER_LEFT`, `CENTER`, `CENTER_RIGHT`, `BOTTOM_LEFT`, `BOTTOM_CENTER` and `BOTTOM_RIGHT`. The anchor keeps the element in place when the window size changes.
+
+Utily keeps every element inside the screen. Elements are also pushed out of the area at the bottom center where the hotbar is.
+
+The player's position is the anchor plus an offset in GUI pixels. In the HUD editor, the offset snaps to a grid of 2, 4, 8, 16 or 32 pixels, counted from the anchored edge or center. Elements also line up with the edges and centers of other elements. Both use `width()` and `height()`, so return the size you really draw.
+
+### When rendering fails
+
+If `render` throws an exception, Utily logs it and switches the element off. The player can switch it on again in the HUD page.
+
+## HudCanvas
+
+`HudCanvas` draws in Ore UI style. All coordinates are local to the element.
+
+| Method | Meaning |
+| --- | --- |
+| `panel(x, y, w, h)` | Semi-transparent Ore panel. Follows the player's background setting and opacity. |
+| `text(s, x, y)` | Text in the player's text color (or Utily's white). |
+| `text(s, x, y, argb)` | Text in a fixed color. |
+| `textBold(s, x, y, argb)` | Bold text. |
+| `textWidth(s)` | Width of a text in pixels. |
+| `fill(x0, y0, x1, y1, argb)` | Filled rectangle. |
+| `tag(s, x, y, color)` | Ore tag. Returns its width. Colors: `Ore.TAG_*`. |
+| `progress(x, y, w, h, fraction)` | Progress bar, `fraction` from 0 to 1. |
+| `icon(icon, x, y, argb)` | One of Utily's 8×8 icons (`Icons`). |
+| `gfx()` | The raw drawing surface for anything else. |
+| `editing()` | `true` in the HUD editor and in the preview of Utily's HUD page. Show sample content then if you have none. |
+| `partialTick()` | Partial tick of the frame. |
+| `options()` | The player's values for the element's own settings. |
+| `style()` | The look the player chose: `background()`, `backgroundOpacity()`, `textColor()` (0 = Utily's). |
+| `textColor()` | The color `text(s, x, y)` uses. |
+
+## The player's look settings
+
+Every element gets three look settings in Utily's HUD page: background on or off, background opacity and text color. They take effect through `panel(...)` and `text(s, x, y)`. If you draw with fixed colors or with `gfx()` directly, read `c.style()` yourself.
+
+## Element settings
+
+An element can offer its own settings. Declare them in `settings(...)`. Utily calls it once, when the element is registered.
+
+```java
+@Override
+public void settings(HudSettings s) {
+    s.toggle("seconds", "Show seconds", "Adds seconds to the time", true)
+     .slider("decimals", "Decimals", 0, 3, 1, 1)
+     .choice("unit", "Unit", List.of("m/s", "km/h"), "m/s")
+     .color("color", "Time color", 0xFFFFD75E)
+     .text("prefix", "Prefix", "Time: ");
+}
+```
+
+Utily shows them in the element's panel of the HUD page under "Element settings", with a button to reset them. Labels, descriptions and choice values may be translation keys.
+
+| Builder method | Saved value | Read with |
+| --- | --- | --- |
+| `toggle(key, label, description, default)` | boolean | `bool(key)` |
+| `toggle(key, label, default)` | boolean | `bool(key)` |
+| `slider(key, label, min, max, step, default)` | number (use `step` 1 for whole numbers) | `number(key)`, `integer(key)` |
+| `choice(key, label, options, default)` | the chosen string | `string(key)` |
+| `color(key, label, defaultArgb)` | color as `0xAARRGGBB` | `color(key)` |
+| `text(key, label, default)` | string | `string(key)` |
+
+A key declared twice replaces the first declaration.
+
+### Reading the values
+
+In `render`, use the canvas:
+
+```java
+@Override
+public void render(HudCanvas c) {
+    String pattern = c.options().bool("seconds") ? "HH:mm:ss" : "HH:mm";
+    c.panel(0, 0, width(), height());
+    c.text(c.options().string("prefix") + LocalTime.now().format(DateTimeFormatter.ofPattern(pattern)), 4, 3, c.options().color("color"));
+}
+```
+
+Anywhere else, for example in `width()` or `hasContent()`, use the registry:
+
+```java
+HudOptions o = UtilyApi.get().hud().options("mymod:clock");
+int decimals = o.integer("decimals");
+```
+
+Values the player has not changed return the declared default. Reading is cheap enough for every frame.
+
+## Visible with menus open
+
+Without a menu open an element always shows. With one open, the player decides per element whether it shows while the chat is open, over inventories and containers, and in other menus (pause, options …). `visibility()` gives your default: `HudVisibility.GLOBAL` (follow the player's global choice), `PLAYING_ONLY`, `WITH_INVENTORY`, or `new HudVisibility(chat, inventory, other)` with `null` for "global". Over inventories an element is drawn over the menu and stays sharp; with the chat and other menus it is drawn in the HUD layer below the menu.
+
+## Colors and bold
+
+The player can give every element a main color, a second color, an accent and bold. Each color is a theme role (`main`, `second`, `accent`, `muted`, `good`, `warn`, `bad`, `info`), a HUD color tag of the theme (`gold`) or a fixed color (`#FF8800`). `HudKit.main()`, `second()`, `accent()` and `color(name)` return them; text drawn through `HudKit` is bold when the player asked for it. Give your element its own defaults with `Look.ALL.withDefaults(new HudCanvas.Style(true, 1f, 0).withColors("gold", null, "accent", false))`. See [HUD design](hud-design.md) for text with markup.
+
+## Inventory elements and command buttons
+
+An element whose `menu()` returns a `HudMenu` is an **inventory element**: it shows only while a menu with slots is open, right next to it, and nowhere else (not in the normal HUD, not in the HUD editor).
+
+| HudMenu | Menus |
+| --- | --- |
+| `HudMenu.own()` | The player's own inventory. |
+| `HudMenu.containers()` | Chests, furnaces, a server's menus … |
+| `HudMenu.all()` | Both. |
+| `HudMenu.titled("Shop")` | Containers whose title contains the text (any case). |
+
+Without a position of its own it sits on the side `defaultAnchor()` names: left or right of the menu for the left and right columns, above or below it for the middle column; several elements on one side stack. The player moves it in the inventory (the pencil at the bottom left: drag, right click puts it back) and can change the menus per element.
+
+With `command()` the element becomes a **button**: a click sends that command, nothing else. Write it without "/"; it becomes one line of at most 256 characters, at most one command runs per second, and the tooltip shows it before. Placeholders are filled in when it runs: `{hand.id}`, `{hand.item}`, `{hand.name}`, `{hand.count}`, the same for `{offhand.…}`, `{player}`, `{x}`, `{y}`, `{z}`, `{world}`, `{server}`. The player may put in a command of their own instead.
+
+```java
+@Override public HudMenu menu() { return HudMenu.own(); }
+@Override public String command() { return "sell {hand.id}"; }
+```
+
+## How your element is shown
+
+Utily's HUD page lists Utily's own elements first. Elements of other mods are listed under "External elements" with the tag **External**. If your mod is a Utily addon, they carry the addon tags instead (**External** **Addon**, or **Official** **Addon**), see [Addons](addons.md).
+
+Each element's row shows a small preview under its title. It is drawn with `editing()` true at 1x, scaled down when it is higher than about two lines of text. The element should look right at that size, also with no real content yet.
+
+Clicking an element opens its panel on the right: preview, visible, size, position (anchor and offset), look, element settings and info.
+
+## The HUD editor
+
+| Action | Effect |
+| --- | --- |
+| Drag | Moves the element. It lines up with other elements and the screen center (guide lines), otherwise it snaps to the grid. |
+| Alt while dragging | Places freely, no grid and no lining up. |
+| Click | Selects the element. |
+| Arrow keys | Move the selected element by 1 pixel. |
+| Shift + arrow keys | Move the selected element to the next grid line. |
+| Mouse wheel | Changes the size. |
+| Right click | Shows or hides the element. |
+| R | Resets the element under the mouse, else the selected one. |
+| G | Switches grid snapping on or off. |
+
+The grid size and snapping can also be set in the overview of the HUD page.
+
+## HudRegistry
+
+| Method | Meaning |
+| --- | --- |
+| `register(element)` | Adds an element. Replaces one with the same id. |
+| `unregister(id)` | Removes an element. |
+| `text(id, title, line)` | Registers a one-line text element. |
+| `lines(id, title, lines)` | Registers a multi-line text element. |
+| `all()` | All registered elements. |
+| `options(id)` | The player's values for an element's own settings. |
+| `isEnabled(id)`, `setEnabled(id, on)` | Whether the player has the element switched on. |
+| `openEditor()` | Opens the HUD editor. |
+
+---
+
+<!-- source: en/menu-pages.md -->
+
+# Menu pages
+
+Your mod can add pages to Utily's menu. They appear in the sidebar under "From other mods" and look like Utily's own pages.
+
+## A first page
+
+```java
+public final class MyPage implements UtilyPage {
+    @Override public String id() { return "mymod:settings"; }
+    @Override public String title() { return "My mod"; }
+    @Override public Icons icon() { return Icons.GEAR; }
+
+    @Override
+    public void build(PageBuilder page) {
+        page.section("Zoom", "How the zoom key behaves", s -> {
+            s.toggle("Smooth zoom", "Animate between levels", () -> Config.smooth, v -> Config.smooth = v);
+            s.slider("Zoom level", 1, 10, 0.5, () -> Config.level, v -> Config.level = v);
+            s.button("Reset", Button.Variant.DESTRUCTIVE, Config::reset);
+        });
+    }
+}
+```
+
+Register it in your plugin:
+
+```java
+api.ui().registerPage(new MyPage());
+```
+
+`build` runs every time the page is opened. Read your values in the suppliers (`() -> Config.smooth`) so the page always shows the current state. Utily does not save your values; save them yourself in the setter.
+
+If the page id starts with your mod id (`mymod:...`), Utily's "Mod settings" page lists your mod with the tag **Utily page** and opens this page. See [Mod settings](mod-settings.md).
+
+### Methods of UtilyPage
+
+| Method | Default | Meaning |
+| --- | --- | --- |
+| `String id()` | required | Namespaced id: `mymod:settings`. |
+| `String title()` | required | Label in the sidebar. |
+| `Icons icon()` | `Icons.PUZZLE` | Sidebar icon. |
+| `int order()` | `500` | Position in the sidebar. Lower numbers come first. Utily's own pages use 0 to 100, its settings 990 and its about page 1000. |
+| `void build(PageBuilder page)` | required | Builds the page. |
+| `String group()` | `null` | Pages with the same group are listed together. `null` means the id's namespace, so all pages of a mod form one group. Since revision 3. |
+| `boolean visible()` | `true` | `false` hides the page from the sidebar, for example while no world is open. Asked every frame. Since revision 3. |
+| `String badge()` | `null` | Short text on the sidebar entry, for example a count. Since revision 3. |
+| `String tooltip()` | `null` | Text shown when hovering the sidebar entry. Since revision 3. |
+| `void onOpen()`, `void onClose()` | nothing | The page was selected, or another page was selected or the menu closed. Since revision 3. |
+
+### Several pages
+
+A mod can register as many pages as it likes. Under "From other mods" the pages of one group are listed together:
+
+- A group with one page is a plain entry, as before.
+- A group with several pages is one entry with the group's name. A click opens or closes it and shows its first page; its pages are listed below it.
+
+The group's name is the mod's name when the group id is a mod id. Set another name and icon with `api.ui().group("mymod", "My Mod", Icons.GEAR)`. A group's button in the sidebar only folds and unfolds its pages; it never opens a sub menu. Since revision 5, `api.ui().groupPage("mymod", "mymod:overview")` also shows one of the group's pages in the content area when the button is clicked (a page that opens a screen of its own is refused). Ready-made page parts and a shorter way to set up pages are on [Page templates](templates.md).
+
+## PageBuilder
+
+| Method | Meaning |
+| --- | --- |
+| `section(title, description, content)` | A box with a title, an optional description and rows. |
+| `section(title, content)` | The same without a description. |
+| `widget(w)` | Any widget directly on the page background. |
+| `columns(leftWeight, rightWeight, left, right)` | Two columns sharing the width by weight. They stack on narrow screens. |
+| `wide(maxWidth)` | Lets a page without side panel use more width than the usual column. |
+| `side()` | The side panel on the right, see below. |
+| `split(pageWeight, sideWeight)` | How page and side panel share the width, for example `split(1.6f, 1.4f)`. Default 1.7 : 1.3. |
+| `openSubPage(subPage)`, `closeSubPage()` | Sub pages, see below. |
+| `rebuild()` | Builds the page again, for example after its data changed. |
+| `screen()` | The screen that shows the page, for example to open a modal. |
+
+### Rows in a section
+
+The `content` of a section gets a `SectionBuilder`:
+
+| Method | Widget |
+| --- | --- |
+| `toggle(label, description, get, set)` | Switch |
+| `checkbox(label, get, set)` | Checkbox |
+| `slider(label, min, max, step, get, set)` | Slider. `.format(v -> ...)` changes the shown value. |
+| `dropdown(label, description, options, get, set)` | Dropdown. `get` and `set` use the index. |
+| `textField(label, description, get, set)` | Text field. `.filter(...)`, `.placeholder(...)`, `.maxLength(n)`, `.onSubmit(...)` |
+| `button(label, variant, action)` | Button. Variants: `HERO`, `PRIMARY`, `SECONDARY`, `DESTRUCTIVE`, `NEUTRAL`. `.icon(Icons.X)` adds an icon. |
+| `buttons(b1, b2, ...)` | Buttons side by side with equal width. |
+| `text(s)`, `muted(s)` | A line of text, normal or grey. |
+| `divider()` | A thin line. |
+| `custom(height, painter)` | A free drawing area. The painter gets `(gfx, x, y, width, height, mouseX, mouseY)`. |
+| `widget(w)` | Any other widget. |
+
+Every widget can be shown or enabled depending on a condition:
+
+```java
+s.slider("Zoom speed", 1, 5, 1, () -> Config.speed, v -> Config.speed = v)
+ .visibleWhen(() -> Config.smooth);
+s.button("Apply", Button.Variant.PRIMARY, Config::apply)
+ .enabledWhen(Config::changed);
+```
+
+Tags (small colored labels) come from `Misc.tags(...)`:
+
+```java
+s.widget(Misc.tags(() -> List.of(new Misc.TagSpec("Beta", Ore.TAG_NOTICE))));
+```
+
+## Side panel
+
+The side panel is the pane on the right. A page that never uses it stays a single column. Once the page puts a view into it, the menu splits into page and panel.
+
+```java
+SidePanel side = page.side();
+side.root("Overview", Icons.INFO, b -> b.section("Nothing selected", null, s -> {}));
+
+// in a list: show the clicked item, replacing what was there
+s.button(item.name(), Button.Variant.SECONDARY,
+        () -> side.show("mymod:item/" + item.id(), item.name(), Icons.INFO, b -> details(b, item)));
+```
+
+| Method | Meaning |
+| --- | --- |
+| `root(title, icon, content)` | Base view when nothing else is open. Call it on every build. |
+| `show(key, title, icon, content)` | Replaces the whole history with one view. Use it when the player selects another item in a list. |
+| `open(key, title, icon, content)` | Opens a view on top of the current one. The panel's back arrow returns. |
+| `back()`, `clear()` | One view back, or back to the root. |
+| `currentKey()` | Key of the view on screen, for example to mark the selected row. |
+| `refresh()` | Builds the current view again. |
+
+The key identifies a view. Opening a key that is already open does not stack it again.
+
+## Sub pages
+
+A sub page is a page below another one. While it is open, the sidebar shows "Back" at the top and the sub page's own entries below it.
+
+```java
+page.openSubPage(SubPage.of("mymod:item/42", "Item 42", Icons.INFO)
+        .header(b -> b.section("Item 42", "Shown above every entry", s -> {}))
+        .item("Overview", Icons.INFO, b -> b.section("Overview", s -> s.text("...")))
+        .item("History", Icons.REFRESH, b -> b.section("History", s -> s.text("...")))
+        .action("Settings", Icons.GEAR, b -> b.openSubPage(settingsPage())));
+```
+
+| Method | Meaning |
+| --- | --- |
+| `SubPage.of(key, title, icon)` | Creates a sub page. |
+| `header(content)` | Built above the content of every entry. |
+| `content(content)` | The content when the sub page has no entries. |
+| `item(title, icon, content)` | A sidebar entry with its own content. |
+| `action(title, icon, action)` | A sidebar entry that runs an action instead, for example opens a deeper sub page. |
+| `select(index)` | The entry shown first. Without it, Utily shows the entry last shown for this key. |
+
+`page.closeSubPage()` goes back to the page the sub page was opened from. The player can also use "Back" or Escape.
+
+## Screens of your own
+
+`SimpleScreen` is a ready Ore screen with a header and a scrolling page:
+
+```java
+api.ui().openScreen(new SimpleScreen("My mod", null, page -> {
+    page.section("Hello", s -> s.text("A screen of my own"));
+}).maxWidth(400));
+```
+
+The second argument is the screen to return to. With `null`, closing returns to the game.
+
+## Other calls
+
+| Call | Meaning |
+| --- | --- |
+| `api.ui().openPage(pageId)` | Opens Utily's menu on a page. |
+| `api.ui().unregisterPage(pageId)` | Removes a page from the sidebar. |
+| `api.ui().pages()` | All pages in the menu. |
+| `api.openMenu()` | Opens Utily's menu. |
+| `api.toast(title, text)` | Shows an Ore-styled notification at the top right, in menus and on the HUD. |
+
+## Icons
+
+`Icons` has these values: `CHECK`, `BACK`, `FORWARD`, `CLOSE`, `DOWN`, `UP`, `SEARCH`, `TOGGLE_ON`, `TOGGLE_OFF`, `HUD`, `EYE`, `MOUSE`, `PUZZLE`, `INFO`, `GEAR`, `LOCK`, `UNLOCK`, `REFRESH`, `DOWNLOAD`, `PLUS`, `TRASH`, `PAUSE`, `PLAY`, `DRAG`, `WARNING`, `KEYBOARD`, `IMAGE`, `LINK`.
+
+## Tag colors
+
+`Ore.TAG_NEUTRAL`, `Ore.TAG_PRIMARY` (green), `Ore.TAG_INFO` (blue), `Ore.TAG_NOTICE` (yellow), `Ore.TAG_WARNING` (red), `Ore.TAG_REALMS` (purple).
+
+---
+
+<!-- source: en/templates.md -->
+
+# Page templates and options
+
+Since API revision 3. A page can be built from ready-made parts instead of row by row. Every part can be changed, extended or left out, and a page can mix parts with its own `PageBuilder` code. Building a page completely by hand stays possible, see [Menu pages](menu-pages.md).
+
+| Part | What it is |
+| --- | --- |
+| `Options` | Ready-made options: basic kinds and presets with label, range and format already set. |
+| `OptionList` | Options in categories. Add, find, replace, move and remove them. |
+| `SettingsTemplate` | A settings page made from an `OptionList`, with search and reset per section. |
+| `ListTemplate` | A list with icons, tags, switches, search and details in the side panel. |
+| `InfoTemplate` | An about page: description, version, authors, links, changelog. |
+| `DashboardTemplate` | Tiles with live values and a row of buttons. |
+| `Pages` | A page set up in one expression, with all page options. |
+
+All of them live in `dev.utily.api.ui.template`, except `Pages` in `dev.utily.api.ui`.
+
+## A settings page in a few lines
+
+```java
+OptionList list = new OptionList();
+list.category("general", "General", null)
+        .add(Options.enabled(() -> cfg.enabled, v -> cfg.enabled = v))
+        .add(Options.percent("opacity", "Panel opacity", () -> cfg.opacity, v -> cfg.opacity = v).defaultValue(0.8))
+        .add(Options.anchor("position", "Position", () -> cfg.anchor, v -> cfg.anchor = v).defaultValue(0));
+list.category("sound", "Sound", "When the mod plays a sound")
+        .add(Options.volume("volume", "Volume", () -> cfg.volume, v -> cfg.volume = v));
+
+Pages.page("mymod:settings", "My Mod")
+        .icon(Icons.GEAR)
+        .content(new SettingsTemplate(list).onSave(cfg::save))
+        .register();
+```
+
+Each category is one section. `onSave` runs after every change. With more than six options a search field is shown on top. Sections with options that have a default get a "Reset this section" button.
+
+## Options
+
+### Basic kinds
+
+| Method | Value |
+| --- | --- |
+| `toggle(key, label, get, set)` | `Boolean` |
+| `slider(key, label, min, max, step, get, set)` | `Double` |
+| `choice(key, label, values, names, get, set)` | any type, one of `values` |
+| `choice(key, label, values, get, set)` | same, names from `toString()` |
+| `choice(key, label, enumClass, name, get, set)` | an enum constant |
+| `color(key, label, get, set)` | ARGB `Integer`, default `0` means "the mod's own color" |
+| `text(key, label, get, set)` | `String` |
+| `number(key, label, min, max, get, set)` | `Integer` typed in a field |
+| `button(key, label, action)` | no value |
+| `note(key, text)` | no value, a line of muted text |
+| `custom(key, widget)` | no value, any widget |
+
+### Presets
+
+| Method | What is set |
+| --- | --- |
+| `enabled(get, set)` | Key `enabled`, translated label "Enabled", description, default `true`. |
+| `percent(key, label, get, set)` | 0 to 1 in steps of 0.05, shown as percent. |
+| `volume(key, label, get, set)` | Like `percent`, default 100 %, found by the search words "sound" and "volume". |
+| `seconds(key, label, min, max, get, set)` | Whole seconds, shown as "12 s". |
+| `blocks(key, label, min, max, get, set)` | Whole blocks, shown as "32 blocks". |
+| `anchor(key, label, get, set)` | One of the nine screen positions as index 0 to 8, names translated. |
+
+### Changing an option
+
+Every setter returns the same option, so a ready-made option can be changed where it is made or later:
+
+| Method | Meaning |
+| --- | --- |
+| `label(text)`, `description(text)` | What the player reads. |
+| `defaultValue(value)` | The value "reset" goes back to. Without it the option is not reset. |
+| `visibleWhen(condition)` | Shown only while the condition is true. Asked every frame. |
+| `enabledWhen(condition)` | Greyed out while the condition is false. |
+| `onChange(listener)` | Called after the player changed the value. |
+| `keywords(words...)` | More words the search finds the option by. |
+
+Kind specific: `SliderOption.format(...)` and `range(...)`, `ChoiceOption.name(value, name)`, `without(value)` and `with(value, name)`, `TextOption.placeholder(...)`, `filter(...)` and `maxLength(...)`, `ButtonOption.variant(...)` and `icon(...)`.
+
+For a kind Utily does not have, subclass `Option` and return your own widget from `widget()`, or use `Options.custom`.
+
+## OptionList
+
+| Method | Meaning |
+| --- | --- |
+| `category(id, title, description)` | The category with this id, made at the end if there is none. |
+| `category(id)` | The category, if there is one. |
+| `Category.add(option)`, `add(index, option)`, `addAfter(key, option)` | Adds an option. An option with the same key in the category is replaced. |
+| `find(key)`, `find(key, kind)` | An option in any category. |
+| `replace(key, option)` | Puts another option in its place. |
+| `move(key, categoryId)` | Moves an option to another category. |
+| `remove(key)` | Removes an option. |
+| `moveCategory(id, index)`, `removeCategory(id)` | Order and removal of categories. |
+| `all()` | Every option in order. |
+
+This makes lists easy to share: one part of a mod can prepare a list and another part can change it before it is shown.
+
+```java
+OptionList list = MySharedOptions.create();
+list.find("opacity", Options.SliderOption.class).ifPresent(o -> o.label("Card opacity").defaultValue(1.0));
+list.remove("position");
+list.category("general").ifPresent(c -> c.addAfter("enabled", Options.note("hint", () -> "Changes apply at once.")));
+```
+
+## SettingsTemplate
+
+| Method | Meaning |
+| --- | --- |
+| `SettingsTemplate(list)` | The template for an option list. |
+| `onSave(runnable)` | Runs after every change. |
+| `search(boolean)` | Search field on top. Default on, shown with more than six options. |
+| `resetButtons(boolean)` | "Reset this section" buttons. Default on. |
+| `before(content)`, `after(content)` | Own `PageBuilder` content above and below. |
+| `options()` | The option list. |
+| `build(page)` | Builds into a page. Use it inside your own `build` to mix. |
+
+## ListTemplate
+
+```java
+new ListTemplate<Waypoint>(() -> waypoints.all(), Waypoint::name)
+        .section("Waypoints", "Click one for details")
+        .meta(w -> w.x() + ", " + w.z())
+        .tags(w -> w.shared() ? List.of(new Misc.TagSpec("Shared", Ore.TAG_INFO)) : List.of())
+        .toggle(Waypoint::shown, Waypoint::setShown)
+        .details((w, side) -> side.section(w.name(), s -> s.text("Dimension: " + w.dimension())))
+        .empty("No waypoints yet.");
+```
+
+| Method | Meaning |
+| --- | --- |
+| `ListTemplate(items, title)` | The entries (read each time the page is built) and their title. |
+| `meta(fn)`, `description(fn)` | Small text after the title, one line below it. |
+| `icon(painter)` | Draws the 28 by 28 icon. Without it a letter tile is shown. |
+| `tags(fn)` | Colored tags, colors from `Ore` (`TAG_PRIMARY`, `TAG_INFO`, `TAG_NOTICE`, `TAG_WARNING`). |
+| `dim(fn)` | Rows drawn faded. |
+| `toggle(get, set)` | A switch on each row. |
+| `details(fn)` | Content of the side panel for the clicked entry. |
+| `onClick(fn)` | Runs when an entry is clicked. |
+| `key(fn)` | Identifies an entry for the side panel. Default: its title. |
+| `section(title, description)`, `empty(text)`, `search(boolean)` | Section heading, text for an empty list, search field. |
+| `before(content)`, `after(content)` | Own content above and below. |
+
+## InfoTemplate
+
+```java
+InfoTemplate.forMod("mymod")
+        .changelog(MyMod.changelogMarkdown())
+        .link("Discord", "https://example.com/discord", Icons.LINK);
+```
+
+`forMod` takes name, version, description, authors and the `homepage`, `sources` and `issues` links from the mod's `fabric.mod.json`. `title`, `version`, `description`, `authors`, `link`, `clearLinks`, `changelog`, `before` and `after` change any part. Description and changelog are Markdown.
+
+## DashboardTemplate
+
+```java
+new DashboardTemplate("Storage", "Live numbers of this world")
+        .tile("Chests", () -> String.valueOf(store.chests()))
+        .tile("Queue", () -> String.valueOf(sync.pending()), () -> sync.pending() > 0 ? Ore.TAG_NOTICE : Ore.TAG_PRIMARY)
+        .button("Open storage", Button.Variant.PRIMARY, Icons.SEARCH, MyMod::openStorage);
+```
+
+Tile values and colors are read every frame. `columns(n)` sets the tiles per row (default 3).
+
+## Pages
+
+`Pages.page(id, title)` returns a `Pages.Spec`, a `UtilyPage` with setters for every page option:
+
+| Method | Meaning |
+| --- | --- |
+| `icon(icon)`, `order(n)`, `group(id)` | Sidebar icon, position and group. |
+| `content(content)` | What the page shows: a template, own code, or both. |
+| `then(content)` | More content after what is there. |
+| `visibleWhen(condition)` | Shown in the sidebar only while true. |
+| `badge(text)`, `tooltip(text)` | Short text on the entry, text on hover. |
+| `onOpen(runnable)`, `onClose(runnable)` | The page was selected or left. |
+| `register()` | Registers the page. |
+
+Mixing a template with own sections:
+
+```java
+Pages.page("mymod:storage", "Storage")
+        .group("mymod")
+        .content(new DashboardTemplate("Storage", null).tile("Chests", () -> "12"))
+        .then(page -> page.section("Tools", s -> s.button("Rebuild index", Button.Variant.SECONDARY, MyMod::reindex)))
+        .register();
+```
+
+## What is fixed
+
+Only what keeps the menu working:
+
+- Page ids are namespaced (`mymod:settings`). Ids in Utily's namespace `utily` are refused for other mods.
+- A page, option or template part that throws is shown as a short error note. The rest of the page and the menu keep working, and the error is logged.
+- Pages of a mod that the player switched off live are hidden until it is switched on again.
+
+---
+
+<!-- source: en/mod-settings.md -->
+
+# Mod settings
+
+Utily's "Mod settings" page lists every installed mod whose settings Utily can show or open. Clicking a mod opens its settings. The same settings open from the mod's panel in Utily's mod list.
+
+## Where Utily gets settings from
+
+Utily checks these sources in this order and uses the first that works:
+
+1. **A Utily page of the mod.** The mod registered a menu page whose id starts with its mod id (`mymod:...`). The list shows the tag **Utily page** and opens that page.
+2. **NeoForge or Forge configs** (on Fabric through Forge Config API Port). Utily reads values, comments, ranges and translation keys from the config spec and shows them in its own layout. The list shows the tag **In Utily**.
+3. **A Mod Menu screen built with YACL, Cloth Config or LibGui.** Utily reads the options from the screen and shows them in its own layout.
+4. **Any other Mod Menu screen.** Utily opens the mod's own screen.
+
+## Utily's own layout
+
+When Utily shows settings in its own layout (sources 2 and 3):
+
+- The settings open as a sub page. The sidebar shows "Back", the mod and its categories.
+- Categories and groups of the mod become sidebar entries. Inside a category, options are sorted into boxes by kind: switches, choices, values, text and lists, other.
+- A long list without any groups is split by kind.
+- Every change is saved right away. Typed values are saved shortly after the player stops typing and when the page is left.
+- Options with a default get a reset button.
+- If a change only takes effect after a restart, Utily shows a note with a restart button.
+- The panel on the right shows the mod's details and an "Original menu" button that opens the mod's own screen.
+
+## Recommendations for mod developers
+
+- If your mod already has a YACL or Cloth Config screen in Mod Menu, you don't need to do anything. Give your options and categories clear names and descriptions. Utily uses them as they are.
+- If you want full control over the look, register a [menu page](menu-pages.md) with an id that starts with your mod id. Utily then lists your mod with the tag **Utily page** and opens your page.
+- If your mod is a Utily addon, the list also shows its addon tags. See [Addons](addons.md).
+
+---
+
+<!-- source: en/addons.md -->
+
+# Addons
+
+An addon is a mod that presents itself as part of Utily. Utily lists it under itself and marks the things it adds.
+
+There are two kinds:
+
+| Kind | Tags | Who |
+| --- | --- | --- |
+| External | **External** **Addon** | Any mod that builds on Utily. |
+| Official | **Official** **Addon** | Utily's own optional parts, installed separately. Their mod id starts with `utily-`. |
+
+## Making your mod an addon
+
+Add this to the `custom` block of your `fabric.mod.json`:
+
+```json
+{
+  "custom": {
+    "utily": { "addon": "external" },
+    "modmenu": { "parent": "utily" }
+  }
+}
+```
+
+`custom.utily.addon` accepts these values:
+
+| Value | Result |
+| --- | --- |
+| `"external"` | External addon. |
+| `true` | Same as `"external"`. |
+| `"internal"` | Official addon, but only when the mod id starts with `utily-`. Any other mod is shown as an external addon. |
+| `false` or missing | Not an addon. |
+
+`custom.modmenu.parent` is optional. Utily's mod list shows addons under Utily without it. Mod Menu nests your mod under Utily only with it.
+
+## What changes for an addon
+
+- **Mod list:** the addon is listed under Utily with its addon tags. It is not a system mod: the player can switch it off and remove it like any other mod.
+- **Utily's settings page:** the section "Addons" lists every installed addon. Clicking one opens it in the mod list.
+- **HUD page:** the addon's HUD elements carry its addon tags in "External elements" instead of the plain **External** tag.
+- **Mod settings page:** the addon's entry carries its addon tags.
+
+Menu pages of addons are listed in the sidebar like pages of other mods, without a tag.
+
+## Reading addons in code
+
+```java
+for (UtilyAddon addon : api.addons()) {
+    LOGGER.info("{} {} ({})", addon.name(), addon.version(), addon.type());
+}
+
+boolean isAddon = UtilyAddon.isAddon("mymod");
+Optional<UtilyAddon> mine = UtilyAddon.of("mymod");
+```
+
+| Member | Meaning |
+| --- | --- |
+| `modId()`, `name()`, `version()`, `description()` | From the addon's `fabric.mod.json`. |
+| `type()` | `UtilyAddon.Type.INTERNAL` (official) or `UtilyAddon.Type.EXTERNAL`. |
+| `UtilyAddon.all()` | Every installed addon, sorted by name. Same as `api.addons()`. |
+| `UtilyAddon.of(modId)` | The addon with this mod id, if that mod is one. |
+| `UtilyAddon.isAddon(modId)` | Whether that mod is an addon. |
+
+## Related flag: API mods
+
+`"custom": { "utily": { "api": true } }` marks a mod as an API other mods build on. Utily's mod list then shows the tag **API**. Mod ids ending in `-api` or `_api` get the tag without the flag. This is independent of the addon flag.
+
+---
+
+<!-- source: en/hud-design.md -->
+
+# HUD design
+
+Since revision 4 Utily gives HUD elements ready-made building blocks. Elements built with them look like Utily's own, follow the player's theme and need no drawing code of their own. This page also covers the HUD settings API: reading and changing every setting of an element, events, and template options in element settings.
+
+## HudKit: drawing in the theme
+
+`canvas.kit()` returns a `HudKit` for the element being drawn. Its colors come from the active HUD theme, and everything it draws follows the element's fade.
+
+| Call | What it draws |
+| --- | --- |
+| `panel(x, y, w, h)` | The theme's HUD panel (background, light top edge, dark bottom edge). |
+| `card(x, y, w, h, accent)` | A panel with a colored stripe on the left. |
+| `divider(x, y, w)` | A thin line. |
+| `text(s, x, y)`, `muted(s, x, y)`, `title(s, x, y)` | Text in the text, muted or bold style. |
+| `value(s, rightX, y)` | Text that ends at `rightX` (numbers in columns). |
+| `badge(s, x, y, color)` | A small colored label. Returns its width. |
+| `progress(x, y, w, h, fraction)` | A progress bar in the accent color (or a color you pass). |
+| `keyHint(key, x, y)` | A key cap, for example `[B]`. |
+| `icon(icon, x, y, argb)`, `item(id, x, y, size)`, `itemStack(stack, x, y, size, decorations)` | Icons and items, also in the main menu. |
+| `arrow(cx, cy, radius, degrees, argb)`, `triangle(...)` | A direction arrow (0 degrees = up), a filled triangle. |
+
+Colors: `text()`, `muted()`, `accent()`, `good()`, `warn()`, `bad()`, `info()`. `fade(argb)` applies the current fade to any color. `HudKit.number(12345)` gives `12.3k` (with the player's decimal separator), `HudKit.duration(ms)` gives `1:05` or `2h 05m`.
+
+```java
+@Override
+public void render(HudCanvas c) {
+    HudKit k = c.kit();
+    k.card(0, 0, width(), height(), k.accent());
+    k.item("minecraft:diamond", 6, 4, 16);
+    k.title("Diamonds", 26, 4);
+    k.value(HudKit.number(count), width() - 4, 4, k.good());
+    k.progress(26, 15, width() - 30, 2, count / 64.0);
+}
+```
+
+Since revision 9 also: `main()`, `second()` and `color(name)` (the element's colors, see [HUD elements](hud.md)), `rich(markup, x, y)` and `rich(markup, x, y, argb)` (text with markup, returns the width), `richWidth(markup)`, `HudKit.richWidthOf(markup)`, `richValue(markup, rightX, y)`, `stack(stack, x, y, size, decorations)` for [inventory](inventory-api.md) stacks, and `indexIcon(kind, id, x, y, size)` for anything Utily Index has a picture of (`item`, `block`, `effect`, `entity`, `custom`).
+
+### Text with markup
+
+`HudText` reads MiniMessage-like markup: `<b>`, `<i>`, `<u>`, `<s>`; the roles `<main>`, `<second>`, `<accent>`, `<muted>`, `<good>`, `<warn>`, `<bad>`, `<info>`, `<text>`; the theme's HUD color tags like `<gold>`; fixed colors `<#FF8800>`. `</b>` closes a tag, `</>` the last one, `<reset>` all; `\<` is a plain `<`. A tag the theme doesn't have shows in the main color. Escape text from players or servers with `HudText.escape(text)`; `HudText.plain(markup)` drops the tags.
+
+```java
+k.rich("<second>Coins:</second> <b><gold>" + HudText.escape(coins) + "</gold></b>", 4, 4);
+```
+
+## HudBox: layout without coordinates
+
+A `HudBox` describes what to show; Utily works out sizes and positions. Size and drawing come from the same description, so `width()` and `height()` always match what is drawn.
+
+| Factory | Box |
+| --- | --- |
+| `text(s)`, `text(s, color)`, `muted(s)`, `bold(s)` | Text. |
+| `item(id, size)`, `itemStack(stack, size, decorations)`, `icon(icon)` | Item or icon. |
+| `badge(s, color)`, `keyHint(key)` | Label or key cap. |
+| `progress(w, h, fraction, color)` | Progress bar; `w <= 0` takes the full width. |
+| `divider()`, `space(w, h)` | Line, empty room. |
+| `custom(width, height, painter)` | Your own drawing inside the layout. |
+| `column(gap, children...)`, `column(gap, align, list)` | Below each other. |
+| `row(gap, children...)` | Next to each other, centered vertically. |
+| `spread(left, right)` | Left and right edge of the available width. |
+| `panel(child)`, `card(accent, child)` | Child on a panel or card. |
+
+Modifiers: `pad(all)`, `pad(left, top, right, bottom)`, `minWidth(px)`, `faded(alpha)`. Colors can be ARGB values or the placeholders `HudBox.ACCENT`, `HudBox.TEXT` and `HudBox.MUTED`, which follow the theme.
+
+Since revision 9 also: `HudBox.rich(markup)`, `bar(w, h, fraction, color, label)` (a color name as above, a label with markup), `stack(stack, size, decorations)`, `grid(stacks, columns, size, decorations)` (an item grid; 0 columns = one row), `icon(kind, id, size)` (a Utily Index picture) and `when(show, child)` (the child, or nothing).
+
+## HudBoxElement
+
+The easiest element: extend `HudBoxElement` and return a box. `build(editing)` runs at most once per frame; `editing` is true while the HUD editor or the menu preview draws the element, so you can show sample content. Return null to hide the element.
+
+```java
+public final class StorageHud extends HudBoxElement {
+    public StorageHud() {
+        super("mymod:storage", "Storage");
+    }
+
+    @Override
+    protected HudBox build(boolean editing) {
+        int n = editing ? 42 : Storage.count();
+        if (n == 0) return null;
+        return HudBox.panel(HudBox.row(4,
+                HudBox.item("minecraft:chest", 10),
+                HudBox.text(n + " chests"),
+                HudBox.badge("+3", HudBox.ACCENT)));
+    }
+}
+```
+
+Shorter: `api.hud().box("mymod:storage", "Storage", editing -> ...)` registers the same thing in one call.
+
+## Animations and card stacks
+
+`HudAnim` has small helpers: `progress(start, duration)`, `easeOut`, `easeIn`, `easeInOut`, `fadeInOut(shownAt, duration, fadeMs)`, `approach(current, target, speed)` and `pulse(periodMs)`.
+
+`HudCardStack<T>` is a list of cards that fade and slide in and out, like a notification feed. `push(key, value, durationMs)` adds or replaces a card, `remove(key)`, `clear()`. `box(anchor, value -> HudBox)` returns the stack as a box; it grows away from the anchor (top anchors downwards, bottom anchors upwards). Settings: `fade(ms)`, `gap(px)`, `slide(px)`.
+
+## How the player's look applies
+
+`look()` of an element says which look settings the player gets: `Look.ALL` (background and text color), `Look.TEXT_ONLY`, `Look.BACKGROUND_ONLY` or `Look.FIXED`. `Look.withDefaults(style)` sets the look before the player changes anything. HudKit and HudBox use the player's background and text color automatically.
+
+## HUD settings API
+
+`api.hud().settings(id)` returns a `HudElementSettings` for any element, also Utily's own. Everything the HUD menu can change is readable and writable here, and changes are saved.
+
+| Member | Meaning |
+| --- | --- |
+| `exists()` | Whether such an element is registered. |
+| `enabled()`, `enabled(on)` | Shown or hidden. |
+| `anchor()`, `offsetX()`, `offsetY()`, `position(anchor, x, y)` | Position. |
+| `scale()`, `scale(f)` | Size. |
+| `look()`, `background(on)`, `backgroundOpacity(f)`, `textColor(argb)` | Look. |
+| `options()`, `option(key, value)` | The element's own settings. |
+| `reset()`, `resetLook()`, `resetOptions()` | Back to the defaults. |
+
+More calls on `HudRegistry`: `openEditor(selectId)` opens the HUD editor with an element selected, `openSettings(id)` opens the element's page in the HUD menu, `editorGrid()` / `editorGrid(size)` and `editorSnap()` / `editorSnap(on)` read and change the editor's grid.
+
+## Events
+
+`api.hud().onChange(id, event -> ...)` tells you when something of an element changes (`id` null = every element). The `HudEvent` has `elementId()`, `kind()` (`ENABLED`, `POSITION`, `SCALE`, `LOOK`, `OPTION`, `RESET`, `EDITOR`) and `optionKey()` for option changes. The call returns a `Runnable` that removes the listener.
+
+```java
+api.hud().onChange("mymod:storage", e -> {
+    if (e.kind() == HudEvent.Kind.OPTION && "compact".equals(e.optionKey())) rebuildCache();
+});
+```
+
+## Template options in element settings
+
+Element settings can use every option of the [page templates](templates.md), including the new kinds `secret`, `item`, `key` and `list` (see [Items](items.md) and [Registrations](registries.md)).
+
+```java
+@Override
+public void settings(HudSettings s) {
+    s.option(Options.item("icon", "Icon", () -> icon.get(), v -> icon.set(v)));
+    s.category("filter", "Filter", null).add(Options.list("ignore", "Ignored items", () -> ignored.get(), v -> ignored.set(v)));
+}
+```
+
+`s.stored(key, default)` gives a `Stored<T>` with `get()` and `set(value)` that Utily saves with the element's options, for settings you show through template options.
+
+---
+
+<!-- source: en/items.md -->
+
+# Items
+
+Since revision 4 Utily draws Minecraft items wherever its UI draws: in the HUD, in menu pages, in dialogs, and also in the main menu without a loaded world. You pass item ids such as `minecraft:diamond`; you never touch rendering code.
+
+## The item registry
+
+`api.items()` returns the `ItemRegistry`.
+
+| Member | Meaning |
+| --- | --- |
+| `all()` | Every item as `ItemInfo` (id, name, modId, modName, creative tab). |
+| `get(id)`, `exists(id)`, `name(id)` | One item. `name` is the translated name. |
+| `search(query, limit)` | Items by name, id, creative tab or mod name, best matches first. |
+| `ready()` | False only very early during start-up, before the item list exists. |
+| `draw(gfx, id, x, y, size)` | Draws an item at any size. Returns false when the id is unknown. |
+| `draw(canvas, id, x, y, size)` | The same inside a HUD element. |
+| `drawStack(gfx, stack, x, y, size, decorations)` | Draws an `ItemStack` your mod made (enchantment glint, count and damage bar when `decorations` is true). |
+| `idOf(stack)` | The id of a stack. |
+
+Without a world, Minecraft has not bound the item data yet. Utily then draws the item from its model, so icons look right in the main menu too; counts and damage bars need a world.
+
+## In the HUD
+
+`HudKit.item(id, x, y, size)`, `HudKit.itemStack(stack, x, y, size, decorations)`, `HudBox.item(id, size)` and `HudBox.itemStack(stack, size, decorations)`. See [HUD design](hud-design.md).
+
+Stacks from the [inventory](inventory-api.md): `HudKit.stack`, `HudBox.stack` and `HudBox.grid` (revision 9).
+
+## In pages: ItemGrid, ItemSlot, ItemPicker
+
+Since revision 9 `ItemGrid.stacks(() -> stacks)` and `SectionBuilder.stacks(() -> stacks, columns)` show inventory stacks as slots with their count, durability and a tooltip (name, lore, enchantments, durability); `onClick(entry -> …)` reacts to clicks, the entry's `data()` is the stack.
+
+The widgets live in `dev.utily.ui.widget`.
+
+`ItemGrid` shows slots like an inventory and draws only the visible rows, so thousands of items stay fast. Each slot is an `ItemGrid.Entry`:
+
+| Entry | Meaning |
+| --- | --- |
+| `Entry.of(id)`, `Entry.ofStack(stack)`, `Entry.empty()` | An item, a stack, or an empty slot. |
+| `count(label)`, `count(n)` | Label at the bottom right (`n` is shortened to `1.2k`). |
+| `tooltip(text)` | Tooltip; default is the item name. |
+| `highlight(on)` | Outlined in the accent color. |
+| `data(object)` | Anything you want back in the click handler. |
+
+```java
+page.widget(new ItemGrid(() -> storage.stream()
+        .map(s -> ItemGrid.Entry.of(s.id()).count(s.count()).data(s))
+        .toList(), e -> showDetails((Stored) e.data()))
+        .onRightClick(e -> mark((Stored) e.data()))
+        .slotSize(20).columns(9));
+```
+
+The entry supplier is asked every frame. Cache the list if building it is expensive.
+
+`ItemSlot` is one slot with a label, for single items in settings. `ItemPicker` is a search field with a grid (switchable to a list) over all items; `filter(predicate)` and `limit(n)` narrow it down.
+
+## Choosing an item
+
+`Dialogs.pickItem(title, current, id -> ...)` opens a dialog with the item picker. In templates and HUD settings, `Options.item(key, label, get, set)` is a row with the item, its name and a "Change" button that opens the same dialog.
+
+```java
+list.category("display", "Display", null)
+        .add(Options.item("icon", "Icon", () -> cfg.icon, v -> cfg.icon = v).defaultValue("minecraft:compass"));
+```
+
+---
+
+<!-- source: en/themes.md -->
+
+# Themes
+
+Since revision 4 every color, spacing, corner style, text shadow and the font of Utily's UI come from a theme. The player picks a theme in Utily's settings (Settings, Look, Themes and texts), can give the HUD its own theme, makes own themes and changes any text of the game. Mods can add themes and read the theme's values.
+
+## What a theme is
+
+A theme is a set of tokens. Each token has an id, a kind and a group:
+
+| Kind | Example tokens |
+| --- | --- |
+| `COLOR` | `bg`, `panel`, `text`, `text.muted`, `focus`, `button.primary.normal.face`, `hud.panel`, `hud.accent` |
+| `NUMBER` | `gap`, `pad` |
+| `FLAG` | `rounded`, `text.shadow` |
+| `CHOICE` | `font` (`utily` or `vanilla`) |
+
+Groups: `surface`, `text`, `controls`, `buttons`, `tags`, `hud`, `style`. `api.themes().tokens()` lists every token with its default.
+
+A theme only stores the tokens it changes; all others come from its base theme (`base`), and finally from Ore. Utily ships Ore (`utily:ore`), Dark / OLED (`utily:dark`), Light (`utily:light`), High contrast (`utily:contrast`) and Classic (`utily:classic`, Minecraft's font with shadow).
+
+## Reading values
+
+Draw with the theme instead of fixed colors. Widgets, `HudKit` and `HudBox` do this already. For your own drawing:
+
+```java
+ThemeRegistry themes = UtilyApi.get().themes();
+int panel = themes.color("panel");
+int accent = themes.hudColor("hud.accent");   // the HUD's theme, which may differ from the menu's
+boolean rounded = themes.flag("rounded");
+```
+
+`themes.onChange(theme -> ...)` tells you when the player switches themes or changes theirs; it returns a `Runnable` that removes the listener. Read values when you draw rather than caching them, then nothing goes stale.
+
+## HUD color tags
+
+Since revision 9 a theme can name extra colors for the HUD, such as `gold`, `silver` or `rare` (Ore brings a few). Players edit them in the theme editor under "HUD color tags". HUD elements use them as colors (`HudKit.color("gold")`) and in markup (`<gold>`), Sandbox packs too. `ThemeRegistry.hudTags()` returns the tags of the HUD theme as name → ARGB, `hudTag(name, fallback)` one of them; in a theme they are color tokens named `hud.tag.<name>` (`ThemeRegistry.HUD_TAG`).
+
+## Adding a theme
+
+```java
+Theme t = Theme.create("mymod:forest", "Forest")
+        .author("My Mod")
+        .description("Green and calm.")
+        .base(Theme.DEFAULT_ID)
+        .color("bg", 0xFF0F1A12)
+        .color("panel", 0xFF1B2B1F)
+        .color("hud.accent", 0xFF7BD88F)
+        .flag("rounded", true);
+UtilyApi.get().themes().register(t);
+```
+
+Theme ids use your mod id; `utily:` and `custom:` are reserved. `unregister(id)` removes the theme again. `set(id)` and `setHud(id)` switch the menu or HUD theme (only do that when the player asks for it).
+
+## Own tokens
+
+A mod can add tokens for its own UI so players can theme it too: `registerToken(ThemeToken.color("mymod:card", "surface", 0xFF202020).withLabel("My card"))`. The token shows up in the theme editor; read it with `themes.color("mymod:card")`.
+
+## Import and export
+
+`toJson(theme)` and `fromJson(json)` convert a theme to and from this format:
+
+```json
+{
+  "utily_theme": 1,
+  "id": "custom:forest",
+  "name": "Forest",
+  "author": "Alex",
+  "base": "utily:dark",
+  "values": {
+    "bg": "#FF0F1A12",
+    "rounded": true
+  }
+}
+```
+
+The player's own themes are files in `config/utily/themes/`. Colors are `#AARRGGBB` or `#RRGGBB`.
+
+## Texts
+
+The player can change every text of the game, including Utily's, Minecraft's and other mods' texts, per language. The changes are stored in `config/utily/texts.json` and apply wherever the game looks up a translation key. Nothing is needed from mods; use translation keys for your texts and players can adjust them.
+
+---
+
+<!-- source: en/registries.md -->
+
+# Registrations
+
+Since revision 4 a mod can hand almost every part of its client UI to Utily: screens, dialogs, additions to container screens, notifications, tooltip lines, key actions, icons, marks in the world and search results. Utily draws all of it in the player's theme, saves what needs saving, and keeps running when a mod's code throws: the error is logged once, the player sees a short notice, and only that part is switched off. Parts of a mod that was switched off live are hidden.
+
+Every `register` call returns a `Registration`; `unregister()` removes the part again. All ids are namespaced with your mod id.
+
+## Screens
+
+`api.ui().registerPages(id, ctx -> SubPage)` registers a screen laid out like Utily's menu: the sidebar shows the sub page's entries, the right side its content and detail pane. `api.ui().registerScreen(id, ctx -> UiScreen)` registers any own `UiScreen`. Open them from anywhere with `api.ui().open(id, args)`; `ctx.string("key", fallback)`, `ctx.integer(...)` and `ctx.flag(...)` read the arguments.
+
+```java
+api.ui().registerPages("mymod:storage", ctx -> SubPage.of("mymod:storage", "Storage", Icons.CHEST)
+        .item("Items", Icons.CHEST, page -> itemsPage(page, ctx.string("item", null)))
+        .item("Settings", Icons.GEAR, page -> settingsPage(page)));
+api.ui().open("mymod:storage", Map.of("item", "minecraft:diamond"));
+```
+
+A menu entry that opens such a screen instead of a page: `Pages.page("mymod:open", "Storage").opens("mymod:storage").register()`. Opening a Utily screen while a chest is open closes the chest properly first.
+
+## Dialogs
+
+`Dialogs` in `dev.utily.api.ui` opens dialogs over the current screen:
+
+| Call | Dialog |
+| --- | --- |
+| `info(title, text)` | A message with OK. |
+| `confirm(title, text, label, destructive, onConfirm)` | Yes / Cancel; `destructive` colors the button red. |
+| `prompt(title, label, initial, value -> ...)` | A text field. |
+| `choose(title, options, index -> ...)` | A list to pick from. |
+| `pickItem(title, current, id -> ...)` | The item picker (see [Items](items.md)). |
+| `custom(title, width, page -> ...)` | Your own content built with `PageBuilder`. |
+| `contextMenu(entries)` | A popup menu at the mouse; `MenuEntry.of(label, icon, action)`, `separator()`, `.disabled()`, `.destructive()`. |
+
+## Container overlays
+
+`api.overlays().register(id, placement, overlay)` adds something to every container screen (chests, furnaces, the inventory; not the creative inventory). Placements: `ABOVE_LEFT`, `ABOVE_RIGHT`, `BELOW_LEFT`, `BELOW_RIGHT`, `LEFT`, `RIGHT`. Overlays of all mods in one placement line up next to each other in the order they were registered.
+
+A `ContainerOverlay` returns a `HudBox` from `build(info)` (null = nothing for this screen). Optional: `tooltip(info, x, y)` for lines while the mouse is over it, `click(info, x, y, button)` (return true and the slot below is not clicked), and `paint(info, gfx)` for free drawing over the window, for example outlines on slots with `ContainerOverlayRegistry.outlineSlot(gfx, slot, argb)`.
+
+`ContainerInfo` tells you about the screen: `menuType()` (registry id, empty for the player inventory), `title()`, the window's `left()`, `top()`, `width()`, `height()`, the mouse position, `slots()` (each `SlotInfo` with index, screen position, item id, count, whether it belongs to the player inventory, and the stack) and `isContainer()`.
+
+```java
+api.overlays().register("mymod:sort", ContainerOverlayRegistry.Placement.ABOVE_RIGHT, new ContainerOverlay() {
+    public HudBox build(ContainerInfo c) {
+        return c.isContainer() ? HudBox.panel(HudBox.text("Sort")) : null;
+    }
+    public boolean click(ContainerInfo c, int x, int y, int button) {
+        Sorter.sort(c);
+        return true;
+    }
+});
+```
+
+## Notifications
+
+`api.notifications().show(Notification.of(title)...)` adds a card to Utily's notification feed, a HUD element the player places and themes like any other. A card has an item (`item(id)` or `stack(stack)`) or `icon(icon)`, lines, `itemRow(item, amount, color, text)` lines with a small item, a `footer`, an `accent` color, `progress(fraction)`, a `duration` in milliseconds and an `onClick` action. Cards with the same `key` replace each other. `dismiss(key)` and `clear(modId)` remove cards, `visible()` says whether the player has the feed switched on.
+
+## Tooltips
+
+`api.tooltips().register(id, title, (ctx, lines) -> ...)` adds lines to item tooltips everywhere. `ctx` has `itemId()`, `stack()`, `advanced()` (F3+H) and `shiftDown()`. Add `TooltipLine.of(text)`, colored with `.color(argb)`, `.accent()` or `.muted()`. Every provider appears in Utily's settings under "Item tooltips" with a switch, named by `title` (may be a translation key).
+
+## Key actions
+
+`api.keys().register(KeyAction.of(id, title, defaultKey, action).group(group))` puts an action on Utily's key page. The player binds it there, also with Ctrl, Shift and Alt, and sees conflicts. `defaultKey` is a Minecraft key name such as `key.keyboard.b`, with optional modifiers (`ctrl+key.keyboard.h`), or null for unbound. The action runs while playing (no screen open). `display(id)`, `binding(id)` and `bound(id)` read the binding.
+
+## Icons
+
+`api.icons()` makes and shares icons. `pixels(rows...)` builds an icon from text rows (`#` = pixel), `sprite(texture, u, v, w, h, texW, texH)` cuts one from a texture of your mod, `glyph(font, text, w, h)` uses a character of a font of your mod. `register(id, icon)` makes it findable with `get(id)` by other mods; `utily:` ids are Utily's own icons. Every place that takes an icon (`SubPage`, `Pages`, buttons, side panel, notifications, search results) accepts any `Icon`.
+
+## World marks
+
+`api.markers()` outlines blocks or areas in the world with an optional label above them, drawn with Minecraft's own debug shapes:
+
+```java
+api.markers().add(WorldMarkers.Marker.block("mymod:target", 10, 64, -3)
+        .color(0xFF4FD1C5).label("Diamonds × 12").seconds(30).throughWalls(true).pulse(true));
+```
+
+Settings of a mark: `dimension(id)`, `color(argb)`, `fill(alpha)`, `label(text)`, `labelColor(argb)`, `throughWalls(on)`, `seconds(s)` (fades out in the last seconds), `pulse(on)`, `maxDistance(blocks)`, `lineWidth(px)`, `group(name)`. Adding the same id replaces the mark; `remove(id)`, `removeGroup(name)` and `clear(modId)` remove marks. `provider(id, supplier)` adds marks computed every tick, for marks that follow moving things. `nearest(prefix)` returns the closest mark with its distance and direction relative to the player's view, for compasses.
+
+## Search
+
+The search field at the top of Utily's menu sidebar finds pages, HUD elements, themes and key actions. `api.search().register(id, title, (query, limit) -> results)` adds your own results; `SearchRegistry.Result.of(title, open)` with `.subtitle(text)`, `.item(id)` or `.icon(icon)` and `.score(0..100)`. `SearchRegistry.score(text, query)` gives a sensible score. `api.search().open(query)` opens the menu with a search.
+
+## New option kinds
+
+The [templates](templates.md) gained four option kinds: `Options.secret(key, label, get, set)` (a hidden text field for API keys and passwords: shown as stars and not copyable), `Options.item(...)` (an item with a picker), `Options.key(...)` (a key combination) and `Options.list(...)` (a list of texts with add and remove).
+
+---
+
+<!-- source: en/index-api.md -->
+
+# Utily Index
+
+Since revision 5 Utily knows everything in the game: every item, block, status effect and entity of Minecraft and of every installed mod, with a picture of each and the Minecraft versions every vanilla id exists in. Utily Index shows up as its own package under Utily in the mod list.
+
+```java
+IndexRegistry index = UtilyApi.get().index();
+index.draw(gfx, IndexRegistry.Kind.ENTITY, "minecraft:creeper", x, y, 32);
+List<String> since = index.versionsOf(IndexRegistry.Kind.ITEM, "minecraft:copper_golem_statue");
+```
+
+## Where the data comes from
+
+- **Ids of every version.** Utily's build reads the ids of each Minecraft version it supports (1.21.11, 26.1.2, 26.2, 26.3). The jar holds the first version in full and every later one only as what it adds and removes. No textures or other Mojang files are shipped.
+- **Pictures.** Utily makes them in the game, on the player's computer, invisibly: a second renderer draws a batch every 3 ticks into a hidden image (paused below 30 FPS), each thing once on black and once on white; the two copies give every pixel's color and transparency. 3D items and blocks are rendered straight at the picture's size (Minecraft itself would stretch a small 16 × GUI scale picture), so they stay sharp. Items and effects are pictured anywhere, also on the title screen. Mobs are pictured once a world is open.
+- **Resource packs.** The pictures follow the active resource packs. Another pack set gets its own list; switching back uses the pictures made before.
+- **Storage.** `config/utily/index/images/<hash>.webp` holds every picture once, named after its content (lossless WebP: flat items in Minecraft's own 16 × 16, 3D items and blocks 64 × 64, effects 18 × 18, mobs 128 × 128). `config/utily/index/<minecraft>/<packs>.json` lists for one version and pack set which picture belongs to which id. A picture that looks the same in another version or with other packs is not stored again.
+
+Utily draws items from these pictures everywhere (`Gfx.item`, `HudCanvas.item`, `ItemGrid`), so items look the same in the main menu and in a world. Until a picture is made, the item is rendered live. Players can switch the pictures off in Settings → Utily Index.
+
+- **Only what changed.** After every resource reload Utily works out in the background what each picture is made of (item definition, models of every branch, parents, textures with their `.mcmeta`, entity textures, the mod version). That gives a fingerprint per picture; only pictures without one for their fingerprint are drawn. With SQLite the pictures and `index.db` live in Utily's shared folder, and game instances with the same look share them. The old picture stays until the new one is ready.
+- **Loading symbol.** The HUD element "Utily Index: loading symbol" (off by default) shows while pictures are made.
+
+## Items of servers
+
+Since revision 8. On servers Utily looks once a second at the items the player sees (inventory, open menus, item frames and items on the ground nearby) and keeps the ones with a **model of their own**: an item model, custom model data or a head with its own skin. Since revision 10 only those: renamed items and shop entries of normal items are not kept. Utily follows the server's resource pack (the `condition`, `select` and `range_dispatch` on custom model data) and lists only items that look different from the normal item; items that draw nothing (menu fillers) or have no name are kept but not listed.
+
+Each item has a key made of its base id and what picks its model (`minecraft:paper#3f2a91c0`, the same as `Stack.key()` in the [Inventory API](inventory-api.md)); colour, trim, glint, name, lore and the server's pack are not in it. Items are kept per server, at most 10000, and stay when the server changes its pack; their pictures are then made again. Name and lore come from the best place the item was seen: the player's inventory, a container in the world, the ground, last a server menu.
+
+- `Kind.CUSTOM` entries are these items of the server the player is on; `draw(gfx, Kind.CUSTOM, key, ...)` draws one.
+- `customItems()` lists them as `CustomItem(key, baseId, name, lore, server, firstSeen, lastSeen, seen, model, customModelData, seenIn)`. `model` is the item model it is drawn from (`nexo:ruby_sword`), `customModelData` its custom model data as text (`6701`), `seenIn` where it was seen (`inventory`, `container`, `world`, `menu`); the last three since revision 10.
+- The player can switch this off, filter by where an item was seen and delete them on the Index page; search also finds text in their lore, `cmd:6701` and `model:nexo:ruby`.
+
+## Kinds and entries
+
+`IndexRegistry.Kind` is `ITEM`, `BLOCK`, `EFFECT`, `ENTITY` or `CUSTOM`; `key()` gives `"item"`, `"block"`, `"effect"`, `"entity"` or `"custom"`.
+
+`Entry(kind, id, name, modId, modName, group)`: the name is in the game's language, `modName` is `"Minecraft"` for vanilla, and `group` is the creative tab of an item (empty when unknown).
+
+| Call | Returns |
+| --- | --- |
+| `all(kind)` | Everything of one kind in the running game, sorted by id. |
+| `get(kind, id)` | One entry, if the running game has it. |
+| `search(query, kinds, limit)` | Matches by name, id or mod, best first. An empty `kinds` set searches every kind. |
+
+## Versions
+
+| Call | Returns |
+| --- | --- |
+| `versions()` | The Minecraft versions Utily knows, oldest first (the running one included). |
+| `currentVersion()` | The running Minecraft version. |
+| `versionsOf(kind, id)` | The versions a vanilla id exists in. For ids of mods only the running version is known. |
+| `existsIn(kind, id, version)` | Whether an id exists in a version. |
+| `idsIn(kind, version)` | All vanilla ids of a version. |
+
+## Pictures
+
+| Call | Meaning |
+| --- | --- |
+| `hasImage(kind, id)` | The picture is made. Blocks use the picture of the item with the same id. |
+| `imageFile(kind, id)` | The WebP file, once made. |
+| `draw(gfx, kind, id, x, y, size)` | Draws the picture in a square of `size`; without a picture it renders the thing live. False when nothing could be drawn. While the player has switched Utily Index off in the mod list, it draws a question mark and returns true. |
+| `draw(canvas, kind, id, x, y, size)` | The same in a HUD element. |
+| `progress()` | `Progress(running, done, total, waiting, current)`, `fraction()`. `waiting` counts things that can only be pictured later (mobs before a world is open, items that failed). |
+| `rebuild()` | Makes every picture again. |
+| `onChange(listener)` | Called on the render thread when pictures were added; returns a `Runnable` that removes the listener. |
+
+## Drawing without the index
+
+`Gfx.itemLive(id, x, y, size)`, `Gfx.effectLive(id, x, y, size)` and `Gfx.entityLive(id, x, y, size)` render a thing right now, without Utily Index's picture. `entityLive` needs a world.
+
+---
+
+<!-- source: en/screens.md -->
+
+# Screens and navigation
+
+A page in Utily's menu is enough for most mods ([Menu pages](menu-pages.md)). When your mod needs a screen of its own, for example one opened with a key from the game, register it with Utily: it looks like Utily's menu, follows the player's theme and gets Utily's navigation.
+
+## A screen like the menu
+
+`registerPages` registers a screen laid out like Utily's menu: a sidebar with the entries of a `SubPage`, their content in the middle, a side panel (`page.side()`) and sub pages with their own back history.
+
+```java
+UiRegistry ui = UtilyApi.get().ui();
+ui.registerPages("mymod:storage", ctx -> SubPage.of("mymod:storage", "Storage", Icons.CHEST)
+        .item("Search", Icons.SEARCH, page -> searchPage(page, ctx.string("query", "")))
+        .item("Chests", Icons.CHEST, this::chestsPage)
+        .up("mymod:overview"));
+ui.open("mymod:storage", Map.of("query", "diamond"));
+```
+
+- `ScreenContext` holds the arguments given to `open` (`get`, `string`, `integer`, `flag`).
+- `SubPage.group(title, icon)` starts a foldable category in the sidebar, `itemAlone(...)` puts an entry outside of categories, `select(index)` opens another entry first.
+- `registerScreen(id, factory)` registers any `UiScreen` (or a `SimpleScreen`) instead.
+- `open(id, args)` opens a registered screen on top of the Utily screen shown, if any; `screens()` lists the ids, `unregisterScreen(id)` removes one.
+
+## Up instead of Back
+
+The entry at the top of the sidebar goes **up** one level in Utily's hierarchy and shows where to: its name, and the tooltip "Up to …". It never closes the menu. Esc stays Back.
+
+| Opened from | "Up" leads to |
+| --- | --- |
+| A Utily screen or page | That screen again. |
+| The game (a key, a command) | The page set with `SubPage.up(pageId)` (since revision 7). |
+| The game, without `up` | The first page of your mod's group in the menu (the screen id's namespace), else your mod in the mod list, else the menu. |
+
+Set `up` when your screen belongs to a page of your own:
+
+```java
+SubPage.of("mymod:storage", "Storage", Icons.CHEST)
+        .item("Chests", Icons.CHEST, this::chestsPage)
+        .up("mymod:overview");   // the page id of your UtilyPage
+```
+
+## Sub pages inside a page
+
+Inside a page, `page.openSubPage(SubPage)` opens a sub page with the same sidebar layout; the sidebar's top entry leads back up to the page. `page.side().open(...)` opens something in the side panel with its own history. See [Menu pages](menu-pages.md).
+
+## Dialogs
+
+`Dialogs` shows confirmations, text input and choices in Utily's look on top of any screen. See [Registrations](registries.md).
+
+---
+
+<!-- source: en/inventory-api.md -->
+
+# Inventory API
+
+Since revision 9 mods can read the player's inventory and the open menu, follow every change of the player's items with a reason, and read the container memory. Everything is read only: nothing in this API can click slots, move items or throw them away. That would be automation, which many servers forbid.
+
+```java
+InventoryRegistry inv = UtilyApi.get().inventory();
+InventoryView now = inv.player();
+int diamonds = now.count("diamond");
+double pick = now.hand().durability();
+inv.onChange(ch -> {
+    if (ch.reason().equals(InventoryChange.PICKUP) && ch.id().equals("minecraft:diamond")) found += ch.delta();
+});
+inv.lastContainer().ifPresent(c -> log(c.title() + ": " + c.count("emerald") + " emeralds"));
+```
+
+## Rules
+
+- Only what the player sees: their own inventory, the menu they have open, the containers they opened themselves. Nothing about other players, not even their armour.
+- No Minecraft objects: everything comes as frozen snapshots (`Stack`, `InventoryView`, `ContainerView`) that look the same in 1.21.11 and 26.x.
+- Cheap: Utily only reads the inventory again when the game's change counters moved (or once a second). Calling `player()` every frame is fine.
+
+## Snapshots
+
+`InventoryRegistry.player()` returns the `InventoryView` of right now; outside a world it is empty.
+
+| Call | Returns |
+| --- | --- |
+| `main()` | The 36 main slots; 0 to 8 are the hotbar. |
+| `selected()`, `hand()` | The selected hotbar slot and its stack. |
+| `armor()` | Head, chest, legs, feet. |
+| `offhand()`, `cursor()` | The offhand stack and the stack on the mouse cursor in a menu. |
+| `open()` | The open menu with slots (chest, furnace, a server's menu …) as `ContainerView`; empty without one and in the player's own inventory. |
+| `version()` | Counts up whenever something changed. Equal numbers mean nothing changed. |
+| `all()` | Main slots, armour and offhand. |
+| `count(query)`, `find(query)` | How many items match a query, and the matching stacks. |
+| `free()` | Empty main slots. |
+| `source(name)` | Stacks by source: `inventory`, `hotbar`, `armor`, `offhand`, `hand`, `container`, `all`. |
+| `slot(name)` | One stack: `hand`, `offhand`, `head`, `chest`, `legs`, `feet`, `cursor`. |
+
+A `Stack` has `id()` (`minecraft:air` when empty), `key()`, `count()`, `isEmpty()`, `name()` (without formatting), `lore()`, `damage()`, `maxDamage()`, `durability()` (0 to 1, 1 for items without durability), `enchantments()` (id to level), `rarity()`, `glint()` and `tags()`. `key()` is the id for normal items and `id#hash` for items of a server with their own look, the same key Utily Index uses. `Stack.EMPTY` is an empty slot; `Stack.of(...)` makes a stack without a live item (as the container memory does).
+
+`ContainerView(title, type, slots, place, seen)`: `type` is the menu type (`minecraft:generic_9x3`, `minecraft:furnace` …), `slots` only the menu's own slots. `place` is set for chests, barrels, shulker boxes, hoppers, dispensers and droppers the player opened in the world: `Place(server, dimension, x, y, z, block)`, where `server` is `server:host` or `world:name` in singleplayer. `seen` is when the player saw it like this (0 for the open menu).
+
+## Item queries
+
+One small format for mods and Sandbox packs (`ItemQuery.of(text)`, `test(stack)`, `count(stacks)`, `find(stacks)`):
+
+| Query | Matches |
+| --- | --- |
+| `diamond`, `minecraft:diamond` | The item id. |
+| `#minecraft:logs`, `#c:ores` | An item tag. |
+| `key:minecraft:paper#3f2a91c0` | An item of a server by its key (see the Index page). |
+| `name:coin`, `name:/Coin \d+/` | The name: a text it contains (any case) or a pattern. |
+| `ench:fortune` | An enchantment. |
+| `*` | Everything. |
+| `diamond|emerald` | Any of several queries. |
+
+## Changes with a reason
+
+`onChange(listener)` calls the listener on the client thread for every change of the player's items. An `InventoryChange(stack, delta, reason, place)` holds one of the stacks it is about (for its id, name and look), the amount (`delta`: positive = got, negative = lost) and the reason:
+
+| Reason | When |
+| --- | --- |
+| `pickup` | Picked up from the ground (the game showed the pickup). |
+| `drop` | Thrown away with Q, or out of a menu. |
+| `craft` | Taken from a result slot (crafting, furnace, smithing, stonecutter …), or used up for it (negative). |
+| `container` | Taken from or put into a chest, furnace, a server's menu …; `place` says where the container stands, if known. |
+| `break` | A worn-out tool or armour piece is gone. |
+| `use` | Used up: the item in hand (eaten, placed, thrown) or arrows. |
+| `other` | Anything else: commands, trades, the creative inventory. |
+
+While a menu is open, Utily adds everything up and reports it shortly after the menu closes (items from a crafting grid come back a moment later). Moving items around is therefore no change. Changes in the first two seconds after joining a world are not reported (the server sends the inventory then).
+
+## Container memory
+
+The player can switch it off in Settings → Inventory; it is on by default. Utily keeps what was in each container the player opened, per server, dimension and position, in `config/utily/containers.db` (only this game instance, at most 5000 per server).
+
+| Call | Returns |
+| --- | --- |
+| `lastContainer()` | The container opened last in this world, as it was when it closed (also with the memory off). |
+| `remembered(dimension, x, y, z)` | What was at that place on the server the player is on. |
+| `remembered(server, dimension, x, y, z)` | The same for any server. |
+| `rememberedHere(max)` | Every remembered container on this server, last seen first. |
+
+## Showing stacks
+
+- In the HUD: `HudKit.stack(stack, x, y, size, decorations)`, `HudBox.stack(...)` and `HudBox.grid(stacks, columns, size, decorations)`. Stacks without a live item (remembered ones) are drawn from Utily Index's pictures, with count and durability bar.
+- On pages: `SectionBuilder.stacks(() -> stacks, 9)` or `ItemGrid.stacks(supplier)`: inventory slots with tooltips (name, lore, enchantments, durability). Set `onClick` if a click should do something.
+- In inventories: an element with `menu()` shows next to the open menu, see [HUD elements](hud.md).
+
+---
+
+<!-- source: en/sandbox.md -->
+
+# Utily Sandbox
+
+This page is the Sandbox guide that Utily shows in its menu and puts into the sandbox folder. For mods, the part that matters is "Values and events from other mods" (`UtilyApi.get().sandbox()`, revision 6). Rules for everyone: packs only read what the player sees, and a server can switch the Sandbox off.
+
+Build your own HUD elements, trackers and small logic from JSON files. Every folder in the sandbox folder is a **pack**. Utily loads it when the Sandbox is switched on, and again by itself when a file changes.
+
+Packs only **read** what you see yourself: your own player, the world where you stand, what is under your crosshair, and the texts the server shows you (chat, titles, sidebar, tab list, boss bars). They can't send anything to the server, press keys for you, read or write files, or go online. There is nothing about other players' positions or hidden things, so a pack can't see through walls.
+
+## A pack
+
+```text
+sandbox/
+  my-pack/
+    pack.json         name, description, version, author, links
+    variables.json    values the pack remembers
+    settings.json     options you change on the Sandbox page
+    counters.json     amounts over time ("diamonds in the last hour")
+    logs.json         tables, exported as CSV
+    hud/*.json        HUD elements
+    rules/*.json      what happens when
+    buttons.json      buttons on the Sandbox page
+    page.json         blocks on the pack's page
+```
+
+Only `pack.json` is needed. Folders starting with `.` or `_` are skipped. Use **Create example** on the Sandbox page to see every kind of file.
+
+**Editor help:** open the sandbox folder in VS Code. Utily keeps JSON schemas in `.schema/` and a `.vscode/settings.json` there, so VS Code suggests fields and marks mistakes.
+
+## pack.json
+
+```json
+{
+  "sandbox": 1,
+  "name": "My pack",
+  "description": "What it does",
+  "version": "1.0",
+  "author": "You",
+  "links": { "network": ["play.example.net", "*.example.net"] }
+}
+```
+
+`links` names groups of servers for the `linked:` scope.
+
+## Variables and scopes
+
+```json
+{
+  "kills": { "default": 0, "scope": "server" },
+  "shown": true
+}
+```
+
+A plain value means scope `server`. The type of the default (number, text, true/false) stays the type of the variable. Formulas read them as `vars.kills`.
+
+| Scope | Kept |
+|---|---|
+| `global` | one value everywhere |
+| `server` | per server address; all singleplayer worlds share one |
+| `world` | per singleplayer world; on servers per address |
+| `session` | until you leave; not saved |
+| `linked:<name>` | shared by the servers listed under that name in `links` |
+
+Add `+account` to keep a value per Minecraft account too, e.g. `server+account`.
+
+### Levels: which game instances share a value
+
+`level` decides whether other game instances on this computer see the same value. It works for variables, counters and logs and comes on top of the scope:
+
+```json
+{ "diamonds": { "default": 0, "scope": "global", "level": "sync" } }
+```
+
+| Level | Shared by |
+|---|---|
+| `single` | only this game instance (default) |
+| `sync` | the instances in the same Sync profile (**Settings → Storage & Sync**), also while both run |
+| `global` | every game instance on this computer |
+
+With `sync` and no profile, the value stays in this instance until it joins one. Several instances may count into the same counter at the same time; the sums stay right. A variable two instances change at once keeps the last change. `session` values are never saved, so they have no level. Settings use `sync` unless they say otherwise.
+
+## Settings
+
+```json
+[
+  { "id": "warnAt", "type": "slider", "name": "Warn below", "min": 1, "max": 20, "step": 1, "default": 6 },
+  { "id": "sound", "type": "toggle", "name": "Play a sound", "default": true },
+  { "id": "mode", "type": "choice", "name": "Mode", "options": ["short", "long"] }
+]
+```
+
+Types: `toggle`, `slider`, `number`, `text`, `choice`. They show up under **Details** on the Sandbox page; formulas read them as `settings.warnAt`. `"level": "single"` keeps a setting only in this game instance (see Levels above).
+
+## HUD elements
+
+```json
+{
+  "name": "Info",
+  "anchor": "top_left", "x": 4, "y": 40,
+  "visible": "vars.shown",
+  "lines": [
+    "XYZ {player.blockX} {player.blockY} {player.blockZ}",
+    { "text": "Health {player.health|0}", "color": "player.health < 6 ? 'bad' : 'text'" },
+    { "text": "Biome {world.biome}", "visible": "settings.showBiome" }
+  ]
+}
+```
+
+Lines are text with formulas in braces. After a `|` comes how a value is shown: `0`, `0.0`, `0.00` (decimals; `0,00` with a decimal comma), `time` (seconds as 1:05), `upper`, `lower`. A line with `visible` is shown only while that formula is true. With `"label": "Money"` the line reads "Money: value": the label in the text colour, the value in the theme's accent colour. Without a colour, lines use the text colour of the theme or the one the player picked on the HUD page; `color` takes a theme role (`text`, `muted`, `accent`, `good`, `warn`, `bad`, `info`) or `#RRGGBB`. Write `{{` and `}}` for braces. Move, hide and style the element on the HUD page like any other.
+
+Lines and labels may use markup like MiniMessage: `"<second>Money:</second> <b><gold>{vars.money}</gold></b>"`. Styles: `<b>`, `<i>`, `<u>`, `<s>`. Colours: `<main>`, `<second>`, `<accent>`, `<muted>`, `<good>`, `<warn>`, `<bad>`, `<info>`, fixed ones like `<#FF8800>` and the theme's own colour tags like `<gold>` (themes define them in the theme editor under "HUD color tags"; a tag the active theme doesn't have shows in the main colour). `</gold>` closes a tag, `</>` the last one, `<reset>` all. In JSON write `\\<` (the text gets `\<`) for a `<` that isn't a tag; something like `< 5` or `<3` stays text anyway. Values from formulas are shown exactly as they are, they can't add tags. `color` also takes a theme tag name.
+
+`"colors": { "main": "text", "second": "muted", "accent": "gold", "bold": false }` gives the element its own default colours (each a theme role, a theme tag or `#RRGGBB`); the player can change them on the HUD page.
+
+With a menu open the player's choice on the HUD page counts; `"show": { "chat": true, "inventory": true, "other": false }` sets the element's own default (over inventories it is drawn on top of the menu). The player can still change it per element.
+
+### Blocks
+
+Instead of (or after) `lines`, an element can be built from `"blocks"`:
+
+```json
+{
+  "name": "Pickaxe",
+  "blocks": [
+    { "row": [
+      { "item": "{player.hand.id}" },
+      { "column": [
+        { "text": "<b>{player.hand.name}</b>" },
+        { "bar": "durability('hand')", "color": "durability('hand') < 0.1 ? 'bad' : 'good'", "width": 70 }
+      ] }
+    ], "visible": "player.hand.maxDamage > 0" },
+    { "divider": true },
+    { "grid": "#c:ores", "source": "inventory", "max": 9, "columns": 9 }
+  ]
+}
+```
+
+Blocks: `text` (formulas and markup, optional `color`), `item` (an item id, `size`), `icon` (with `kind`: `item`, `block`, `effect`, `entity` or `custom` for a server item by its Index key), `bar` (a formula giving 0–1, `color`, `label`, `width`, `height`), `grid` (items from `source`: `inventory`, `hotbar`, `armor`, `offhand`, `hand`, `container`, `last`, `all`; `max`, `columns`, `size`, `counts`), `row` and `column` (lists of blocks, `gap`, columns also `align`), `divider` and `space`. Every block may have `visible`. A grid without matching items takes no room.
+
+Item queries (in `grid` and the functions below): `diamond` or `minecraft:diamond` (id), `#c:ores` (item tag), `key:minecraft:paper#3f2a91c0` (a server's item, key from the Index page), `name:coin` or `name:/Coin \\d+/` (name), `ench:fortune`, `*` (anything); several with `|`.
+
+Functions: `inv('#c:ores')` (how many the player carries), `has('diamond_pickaxe')`, `container('emerald')` (in the open menu), `durability('hand')` (0–1; also `offhand`, `head`, `chest`, `legs`, `feet`). Values: `player.armor.head.id` (and `.name`, `.damage`, `.maxDamage`, also `chest`, `legs`, `feet`), `inventory.free`, `container.open`, `container.title`, `container.type`, `container.last.title`, `container.last.id`. `inv('#c:ores', 'last')` counts in the container you opened last (sources as for grids). Packs only read: nothing can click or move items.
+
+
+### Inventory elements and command buttons
+
+With `"menu"` an element shows only while a menu with slots is open, right next to it: `"own"` (the player's inventory), `"containers"` (chests, furnaces, a server's menus …), `"all"`, or `{ "scope": "containers", "title": "Shop" }` for menus whose title contains a text. `anchor` picks the side (left or right of the menu, above or below for the middle column), `x` and `y` the distance. The player moves it in the inventory (pencil at the bottom left) and can change the menus.
+
+`"command"` makes it a button: a click runs the command, nothing else (no slot clicks, no chat messages). Write it without `/`, formulas in braces work: `"command": "sell {player.hand.id}"`. Before the first run Utily asks with the full command (remembered per pack and command; a changed command asks again). The tooltip always shows it, at most one command runs per second, and when a server switches the Sandbox off the buttons are gone. The player may put in an own command instead; then it runs without asking.
+
+```json
+{
+  "name": "Balance",
+  "menu": "own", "anchor": "top_left",
+  "command": "balance",
+  "blocks": [ { "row": [ { "item": "minecraft:gold_nugget" }, { "text": "<gold>Balance</gold>" } ] } ]
+}
+```
+
+## Formulas
+
+- Numbers `3.5`, texts `'like this'` or `"like this"`, `true`, `false`
+- `+ - * / %` (`+` joins texts), `== != < <= > >=`, `&& || !`, `a ? b : c`
+- Values: `player.health`, `world.biome`, `vars.x`, `settings.y`, `event.text` …
+
+The **Values** list on the Sandbox page shows every value with what it is right now.
+
+Functions:
+
+| Function | Gives |
+|---|---|
+| `min(a, b, …)`, `max(…)`, `abs(x)`, `round(x, digits)`, `floor(x)`, `ceil(x)`, `clamp(x, lo, hi)` | numbers |
+| `str(x)`, `num(x)`, `len(t)`, `lower(t)`, `upper(t)`, `replace(t, from, to)` | conversions |
+| `contains(t, part)`, `startsWith(t, p)`, `endsWith(t, p)` | true/false |
+| `time(seconds)` | "1:05" |
+| `clock()` | the time of day, "14:30" |
+| `inv('diamond')`, `inv('diamond', 'last')` | how many you carry (or: in a source, see grids) |
+| `effect('speed')`, `effectTime('speed')` | effect level, seconds left |
+| `match(text, 'pattern')` | first group (or the whole match), else empty |
+| `matches(text, 'pattern')` | true/false |
+| `sidebar('Coins: (\d+)')` | from the first matching sidebar line |
+| `tab('pattern')` | from the tab list (header, players, footer) |
+| `bossbar('pattern')`, `bossbarProgress('pattern')` | boss bar name, progress 0–1 (-1 if none) |
+| `count('name')`, `count('name', '1h')` | counter sum (all kept, or the last hour) |
+| `rate('name', '10m')` | per hour, from the last 10 minutes |
+| `logSize('name')` | rows in a log |
+
+Patterns are regular expressions (Java). In JSON a backslash is written twice: `"sidebar('Coins: (\\d+)')"`.
+
+## Rules
+
+```json
+{
+  "when": { "every": "1s" },
+  "if": "player.health < settings.warnAt && !vars.warned",
+  "cooldown": "10s",
+  "do": [
+    { "set": "warned", "to": "true" },
+    { "toast": "Low health", "text": "{player.health|0} left", "kind": "warning" }
+  ]
+}
+```
+
+A file holds one rule or a list. `if` and `cooldown` are optional.
+
+**when:**
+
+| | Runs | event.* |
+|---|---|---|
+| `"every": "500ms"` | regularly (at least one tick) | |
+| `"key": "G"` | key pressed, no screen open (`"f6"`, `"mouse4"`); listed on the Keys page under Utily Sandbox with the rule's `"name"`, where you can pick another key | `key` |
+| `"change": "kills"` | a variable changed | `var`, `value`, `old` |
+| `"load": true` | the pack was loaded | |
+| `"join": true`, `"leave": true` | you joined or left a world or server | |
+| `"chat": "pattern"` | a chat line matches | `text`, `sender`, `kind` (player/system), `match`, `g1`…`g9` |
+| `"actionbar"`, `"title"`, `"subtitle"`, `"bossbar"` | that text matches | `text`, `match`, `g1`…`g9` |
+| `"item": "pattern"` | an item in an open menu (a server's job menu, a shop) is new or changed: when it opens, when you turn a page | `text` (name and description, one line each), `name`, `lore`, `item`, `count`, `slot`, `menu` (its title), `match`, `g1`…`g9` |
+| `"break": ["diamond_ore"]` | you broke a block | `block`, `name`, `x`, `y`, `z` |
+| `"place": "*"` | you placed a block | `block`, `name`, `x`, `y`, `z` |
+| `"pickup": ["diamond", "#c:ores"]` | you picked items up from the ground | `item`, `key`, `name`, `count`, `delta` |
+| `"drop": "*"` | you threw items away (Q, or out of a menu) | `item`, `key`, `name`, `count`, `delta` |
+| `"craft": "*"` | you took items from a result slot (crafting, furnace, smithing, stonecutter …) | `item`, `key`, `name`, `count` |
+| `"container": ["diamond"]` | you took items from or put them into a container (chest, furnace, a server's menu …; counted when it closes) | `item`, `key`, `name`, `count`, `delta`, `action` (taken/put), `taken`, `put`, `container`, `x`, `y`, `z` |
+| `"inventory": "*"`, `"reason": "use"` | any change of your items (with `reason`: only that one) | `item`, `key`, `name`, `count`, `delta` (+ got, − lost), `reason` |
+| `"durability": { "slot": "hand", "below": 0.1 }` | the durability of a slot falls below the share (once per item) | `slot`, `item`, `name`, `durability`, `damage`, `maxDamage`, `left` |
+| `"addon": "mymod:boss_killed"` | another mod posted this event | whatever the mod gives |
+
+Use `true` or `"*"` for any text or id. In `item` patterns `.` stops at the end of a line; `[\s\S]*?` goes on to the next ones, in JSON e.g. `"^(.+)\\n[\\s\\S]*?Level (\\d+)"`. `menu.title` is the title of the open menu, for `"if": "menu.title == 'Jobs'"`.
+
+**Item triggers** (`pickup`, `drop`, `craft`, `container`, `inventory`) take item queries like grids do (`"diamond"`, `"#c:ores"`, `"name:coin"` …, a list, or `"*"`). The reasons in `event.reason`: `pickup`, `drop`, `craft` (taken from a result slot; what crafting used up is `craft` with a negative `delta`), `container`, `break` (a tool or armor piece broke), `use` (eaten, placed, thrown, shot …), `other` (commands, trades, the creative inventory …). Changes while a menu is open count when it closes; moving items around is no change. `pickup` with `count('diamonds', '1h')` gives diamonds per hour.
+
+**do:**
+
+| Action | Does |
+|---|---|
+| `{ "set": "x", "to": "formula" }` | sets a variable |
+| `{ "add": "x", "value": "formula" }` | adds (default 1) |
+| `{ "toggle": "x" }`, `{ "reset": "x" }` | flips true/false, back to the default |
+| `{ "toast": "title", "text": "…", "kind": "success" }` | a notification (info, success, warning, error) |
+| `{ "sound": "block.note_block.bell", "volume": 1, "pitch": 1 }` | a sound only you hear |
+| `{ "actionbar": "text" }` | text above your hotbar |
+| `{ "count": "name", "value": "event.count" }` | adds to a counter (default 1) |
+| `{ "log": "name" }` | adds a row to a log |
+| `{ "clear": "name" }` | empties a counter or log |
+| `{ "if": "formula", "do": […], "else": […] }` | only some actions |
+
+## Buttons
+
+`buttons.json` puts buttons under the pack on the Sandbox page:
+
+```json
+[
+  { "id": "pause", "label": "{vars.paused ? 'Resume' : 'Pause'}", "do": { "toggle": "paused" } },
+  { "id": "reset", "label": "Reset", "style": "danger", "confirm": "Set money and time back to 0?",
+    "do": [ { "set": "money", "to": "0" }, { "set": "seconds", "to": "0" } ] }
+]
+```
+
+`label` may change with the values, `confirm` asks first, `style` is `primary`, `secondary` or `danger`, `description` shows when the mouse is over it. The actions are the same as in rules; `event.button` is the button's id.
+
+## Counters
+
+```json
+{ "diamonds": { "scope": "server", "keep": "24h" } }
+```
+
+`{ "count": "diamonds", "value": "event.count" }` adds, `count('diamonds', '1h')` and `rate('diamonds', '10m')` read. Kept from 1 minute up to 90 days. `level` works as for variables.
+
+## Logs
+
+```json
+{
+  "trades": {
+    "scope": "server", "max": 500,
+    "columns": { "Item": "event.name", "Count": "event.count" }
+  }
+}
+```
+
+Each `{ "log": "trades" }` adds a row with the time. **Details → Show** on the Sandbox page shows the table; **Export CSV** saves it in `config/utily/sandbox-export/`. Only the newest `max` rows are kept; `level` works as for variables. A column `{ "item": "event.item" }` is an item: the table shows its picture and name, the CSV its id.
+
+## The pack's page
+
+`page.json` shows blocks on the pack's page in Utily's menu (Sandbox → the pack → Details), the same blocks as in HUD elements:
+
+```json
+{
+  "title": "Last chest",
+  "blocks": [
+    { "text": "<b>{container.last.title}</b>", "visible": "container.last.id != ''" },
+    { "grid": "*", "source": "last", "columns": 9, "max": 54 },
+    { "divider": true },
+    { "grid": "#c:ores", "source": "inventory", "columns": 9 }
+  ]
+}
+```
+
+The grid source `last` is the container you opened last in this world (as it was when you closed it); `inv('diamond', 'last')` counts in it. Utily also remembers containers per server and position (Settings → Inventory, on by default, only on this computer).
+
+## Sharing
+
+- **Export ZIP** under a pack writes it to `config/utily/sandbox-export/` (only the pack's files, no saved values).
+- To add a pack you got: put the `.zip` into the sandbox folder and press **Import ZIP files**. Only `.json`, `.md` and `.txt` files are taken, nothing outside the new pack folder; imported ZIPs move to `.imported/`.
+- **Resource packs** can bring packs too: `assets/<namespace>/utily_sandbox/<pack>/pack.json` and so on. They show up when the resource pack is active and start **off**; switch them on on the Sandbox page.
+
+## Values and events from other mods
+
+Mods can add values (`addon.<modid>.<name>`, listed under **Values**) and events (`"when": { "addon": "modid:name" }`) through the Utily API:
+
+```java
+var sandbox = UtilyApi.get().sandbox();
+sandbox.value("mymod:coins", "coins on your account", () -> myCoins);
+sandbox.post("mymod:boss_killed", Map.of("boss", "Wither", "seconds", 93));
+```
+
+The same rule applies to them: only what the player can see anyway.
+
+## For servers
+
+A server can switch the Sandbox off for its players while they are connected:
+
+- send `off` (or `off:reason`) on the plugin channel `utily:sandbox` (a string, Minecraft's usual UTF format); `on` allows it again, or
+- put the invisible text `utilyoff` with a section sign (U+00A7) before every letter (in plugin configs usually `&u&t&i&l&y&o&f&f`) into the server list text (MOTD), a server message or the tab list.
+
+Then no pack reads anything and no rule or HUD element runs until the player disconnects. The Sandbox page says so.
+
+## When something is wrong
+
+- Problems while loading are listed under the pack on the Sandbox page (file and reason).
+- A rule that fails or uses too much work in one tick pauses its pack; **Run again** starts it after you fixed it.
+- A HUD line that can't be worked out shows the error instead.
+- Saved values live in `config/utily/sandbox-data/<pack>.db` (values with `"level": "sync"` or `"global"` in Utily's shared folder; without SQLite in `<pack>.json`); **Reset data** empties them.
+
+---
+
+<!-- source: en/storage.md -->
+
+# Storage & Sync
+
+Utily keeps its data in SQLite databases. Players with several game instances (another modpack, another Minecraft version) can share settings between them. This page explains where things are and what it means for your mod.
+
+## Where Utily keeps its data
+
+| File | What |
+| --- | --- |
+| `config/utily/utily.db` | This instance's settings (level Single): one entry per area and per HUD element. |
+| `config/utily/sandbox-data/<pack>.db` | Values of Sandbox packs kept only in this instance. |
+| `config/utily/containers.db` | The container memory (this instance only). |
+| `<shared folder>/global.db` | Settings for every instance, Sync profiles and the list of instances. |
+| `<shared folder>/sync/<profile>.db` | Settings of one Sync profile. |
+| `<shared folder>/cache/index.db`, `index/images/` | Utily Index's pictures and the items of servers, shared by instances with the same look. |
+
+The shared folder is a folder for the whole computer (`-Dutily.globalDir=<folder>` sets another one). Settings → Storage & Sync shows both places.
+
+When SQLite can't be loaded, Utily keeps its settings in `config/utily.json` as before, for this instance only; Sync and Global are off then. A cloud or network folder is not safe for SQLite: Utily notices that and keeps everything in the instance.
+
+## Levels
+
+Every entry has a level:
+
+| Level | Shared by |
+| --- | --- |
+| Only here (Single) | This game instance. |
+| In the profile (Sync) | The instances in the same Sync profile. |
+| Everywhere (Global) | Every instance on this computer. |
+
+A value is read from Single first, then Sync, then Global. By default the look and the menu count everywhere; the HUD layout, view, input blocker, keys and the inventory settings count in the profile; mod profiles, parts and the mod manager choice belong to the instance. The player moves each area on the Storage & Sync page.
+
+## Sync profiles
+
+- An instance is in one profile or in none. The player makes a profile, joins one ("take its settings" or "bring mine") or leaves; leaving keeps the values.
+- Running instances look for each other's changes once a second and take them over, also while both are running.
+- A copied game folder is recognised and gets an id of its own.
+
+## Writing
+
+Utily only writes what changed, collects writes for half a second and writes them together in the background. Every database has a size limit and a daily backup. A database made by a newer Utily is opened read only, so an older Utily never breaks it.
+
+## What it means for your mod
+
+- HUD element positions, looks and element settings are saved by Utily, in the HUD layout area (one entry per element). You don't need to save them yourself, and they follow the player's Sync profile.
+- Sandbox packs choose per variable, counter, log and setting with `"level"` whether a value is kept only here, in the profile or everywhere.
+- Your own mod's files are not touched; Utily has no storage API for other mods.
+
+---
+
+<!-- source: en/live-engine.md -->
+
+# Live engine
+
+Utily's mod manager switches many mods on and off while the game runs, and adds new ones without a restart. This page explains what works live, what needs a restart and why, so you can keep your mod live friendly.
+
+## Switching a mod off
+
+- Every method of the mod starts with a guard; switched off, it returns its type's default value at once. Methods the mod merged into game classes with mixins are guarded too, so the game behaves as without them.
+- The mod's listeners are taken out of every Fabric API event (a listener asked "may this happen?" would otherwise answer false and block the game); switched on again, they go back in.
+- Everything else that calls into the mod, Utily API registrations included, hits the guard.
+
+## Adding a mod
+
+Utily puts the jar on the game's class path, tells Fabric Loader about it and runs its entrypoints. Since 1.0.0 this also works for mods with mixins:
+
+- A second Mixin instance that only knows the new mod's mixin configs turns each target class into "class plus mixins".
+- Classes that are loaded already get the change through a redefinition. New methods go into a hidden side class next to the game class and are called from there; new fields of loaded classes live in a companion store per object (static ones in the side class). MixinExtras and lambdas work.
+- Either all loaded targets are changed or none: if one can't be done, nothing changes and the mod waits for a restart.
+- Classes that are not loaded yet get the mixins when they load.
+
+## What needs a restart
+
+| Reason shown | Why |
+| --- | --- |
+| Part of Minecraft, Fabric or Utily | System mods are never switched. |
+| Adds blocks, items or worlds | Registries are frozen once the game runs. |
+| Starts before the game | `preLaunch` entrypoints have already run. |
+| Replaces game code entirely (`@Overwrite`) | An overwritten method can't be given back while it runs. |
+| Redirects game code (`@Redirect`) | The same for redirected calls. |
+| Uses an injector Utily can't switch off live | Some third-party injectors. |
+| Changes access rules in the game | Access wideners only work at start. |
+| Its mixins can't go in while the game runs | A loaded class would change its shape in a way the JVM refuses: another superclass or interfaces, removed fields or methods, a new constructor, changed modifiers, a new abstract or synchronized method, or a method that overrides one of a superclass. |
+| Needs, bundles or breaks another mod | Its dependencies must run first; incompatible mods stay apart. |
+
+The reason is shown next to the mod in the mod manager.
+
+## Keeping your mod live friendly
+
+- Listen to the game through Fabric API events, so Utily can take your listeners out and put them back.
+- Don't keep threads or timers running that you never stop; calls into your mod while it is off are caught at the guard, but your thread keeps living.
+- Prefer `@Inject`, `@ModifyArg` and similar injectors to `@Overwrite` and `@Redirect`.
+- Don't add interfaces or constructors to game classes with mixins if your mod should be added live.
+- Content (blocks, items, dimensions) always needs a restart.
+
+When Hotwire is installed and chosen as the mod manager, Utily's engine stays off.
+
+---
+
+<!-- source: en/reference.md -->
+
+# API reference
+
+Every public type of the Utily API, revision 9 (revisions 6 to 9 at the end). Explanations and examples are on the topic pages.
+
+## dev.utily.api
+
+### UtilyPlugin
+
+Fabric entrypoint `utily`. Called on the client once the game has finished loading.
+
+| Member | Meaning |
+| --- | --- |
+| `void onUtilyInit(UtilyApi api)` | Register your HUD elements and pages here. |
+
+### UtilyApi
+
+| Member | Meaning |
+| --- | --- |
+| `static UtilyApi get()` | The running instance. Available after Utily's client initializer ran. |
+| `int revision()` | API revision, currently 5. |
+| `HudRegistry hud()` | HUD elements. |
+| `UiRegistry ui()` | Menu pages and screens. |
+| `void toast(String title, String text)` | Ore-styled notification. |
+| `void openMenu()` | Opens Utily's menu. |
+| `List<UtilyAddon> addons()` | Installed addons. Since revision 2. |
+
+### UtilyAddon
+
+`record UtilyAddon(String modId, String name, String version, String description, Type type)`. Since revision 2.
+
+| Member | Meaning |
+| --- | --- |
+| `enum Type { INTERNAL, EXTERNAL }` | Official or external addon. |
+| `static List<UtilyAddon> all()` | Every installed addon, by name. |
+| `static Optional<UtilyAddon> of(String modId)` | The addon with this mod id. |
+| `static boolean isAddon(String modId)` | Whether the mod is an addon. |
+
+See [Addons](addons.md).
+
+## dev.utily.api.hud
+
+### HudRegistry
+
+| Member | Meaning |
+| --- | --- |
+| `void register(HudElement element)` | Adds an element, replacing one with the same id. |
+| `void unregister(String id)` | Removes an element. |
+| `HudElement text(String id, String title, Supplier<String> line)` | One-line text element. Empty text hides it. |
+| `HudElement lines(String id, String title, Supplier<List<String>> lines)` | Multi-line text element. An empty list hides it. |
+| `List<HudElement> all()` | All elements. |
+| `HudOptions options(String id)` | The player's values for an element's own settings. Since revision 2. |
+| `boolean isEnabled(String id)` | Whether the element is switched on. |
+| `void setEnabled(String id, boolean enabled)` | Switches the element on or off. |
+| `void openEditor()` | Opens the HUD editor. |
+
+### HudElement
+
+| Member | Default |
+| --- | --- |
+| `String id()` | required |
+| `String title()` | required |
+| `int width()`, `int height()` | required |
+| `void render(HudCanvas canvas)` | required |
+| `boolean hasContent()` | `true` |
+| `HudAnchor defaultAnchor()` | `TOP_LEFT` |
+| `int defaultX()`, `int defaultY()` | `4` |
+| `boolean enabledByDefault()` | `true` |
+| `void settings(HudSettings settings)` | empty. Since revision 2. |
+| `String owner()` | namespace of the id |
+
+### HudAnchor
+
+`TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `CENTER_LEFT`, `CENTER`, `CENTER_RIGHT`, `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`. Methods: `column()` (0 to 2), `row()` (0 to 2), `static of(int index)`.
+
+### HudCanvas
+
+| Member | Meaning |
+| --- | --- |
+| `panel(x, y, w, h)` | Ore panel, follows the player's look. |
+| `text(s, x, y)` | Text in the player's text color. |
+| `text(s, x, y, argb)` | Text in a fixed color. |
+| `textBold(s, x, y, argb)` | Bold text. |
+| `int textWidth(s)` | Text width. |
+| `fill(x0, y0, x1, y1, argb)` | Rectangle. |
+| `int tag(s, x, y, color)` | Ore tag, returns its width. |
+| `progress(x, y, w, h, fraction)` | Progress bar. |
+| `icon(icon, x, y, argb)` | 8×8 icon. |
+| `Gfx gfx()` | Raw drawing surface. |
+| `boolean editing()` | Drawn in the editor or the HUD page preview. |
+| `float partialTick()` | Partial tick. |
+| `HudOptions options()` | Element settings. Since revision 2. |
+| `Style style()` | The player's look. Since revision 2. |
+| `int textColor()` | Color of `text(s, x, y)`. Since revision 2. |
+| `record Style(boolean background, float backgroundOpacity, int textColor)` | `textColor` 0 means Utily's color. `Style.DEFAULT` is on, 1.0, 0. |
+
+### HudSettings
+
+Since revision 2. All builder methods return the same `HudSettings`.
+
+| Member | Meaning |
+| --- | --- |
+| `toggle(key, label, description, boolean default)` | Switch. |
+| `toggle(key, label, boolean default)` | Switch without description. |
+| `slider(key, label, min, max, step, double default)` | Number. |
+| `choice(key, label, List<String> options, String default)` | One of several strings. |
+| `color(key, label, int defaultArgb)` | Color. |
+| `text(key, label, String default)` | Text. |
+| `List<Setting> all()` | Everything declared, in order. |
+| `Setting get(key)` | One setting or `null`. |
+| `enum Kind { TOGGLE, SLIDER, CHOICE, COLOR, TEXT }` | Kind of a setting. |
+| `record Setting(kind, key, label, description, defaultValue, min, max, step, options)` | One declared setting. |
+
+### HudOptions
+
+Since revision 2. Unset values return the declared default.
+
+| Member | Meaning |
+| --- | --- |
+| `boolean bool(key)` | Switch. |
+| `double number(key)` | Slider. |
+| `int integer(key)` | Slider, rounded. |
+| `String string(key)` | Text or choice. |
+| `int color(key)` | Color as `0xAARRGGBB`. |
+
+## dev.utily.api.ui
+
+### UiRegistry
+
+| Member | Meaning |
+| --- | --- |
+| `void registerPage(UtilyPage page)` | Adds a page, replacing one with the same id. |
+| `void unregisterPage(String pageId)` | Removes a page. |
+| `List<UtilyPage> pages()` | All pages. |
+| `void group(String groupId, String title, Icons icon)` | Name and icon of a page group. Since revision 3. |
+| `void openPage(String pageId)` | Opens the menu on a page. |
+| `void openScreen(UiScreen screen)` | Opens a screen built with Utily's toolkit. |
+
+### UtilyPage
+
+| Member | Default |
+| --- | --- |
+| `String id()` | required |
+| `String title()` | required |
+| `Icons icon()` | `Icons.PUZZLE` |
+| `int order()` | `500` |
+| `void build(PageBuilder page)` | required |
+| `String group()` | `null` (the id's namespace). Since revision 3. |
+| `boolean visible()` | `true`. Since revision 3. |
+| `String badge()`, `String tooltip()` | `null`. Since revision 3. |
+| `void onOpen()`, `void onClose()` | nothing. Since revision 3. |
+
+### Pages
+
+Since revision 3. `static Pages.Spec page(String id, String title)`, `page(String id, Supplier<String> title)`. `Pages.Spec` is a `UtilyPage` with `icon`, `order`, `group`, `content`, `then`, `visibleWhen`, `badge`, `tooltip`, `onOpen`, `onClose` and `register()`.
+
+### PageBuilder
+
+| Member | Meaning |
+| --- | --- |
+| `section(title, description, content)`, `section(title, content)` | A section box. |
+| `widget(w)` | A widget on the page background. |
+| `columns(leftWeight, rightWeight, left, right)` | Two columns. |
+| `wide(maxWidth)`, `int maxWidth()` | Wider single column. |
+| `split(pageWeight, sideWeight)`, `float split()` | Width shared with the side panel. Since revision 2. |
+| `SidePanel side()` | The side panel. |
+| `openSubPage(SubPage)`, `closeSubPage()` | Sub pages. Since revision 2. |
+| `rebuild()` | Builds the page again. |
+| `UiScreen screen()` | The screen showing the page. |
+| `Container root()` | The page's widget container. |
+
+### PageBuilder.SectionBuilder
+
+`toggle`, `checkbox`, `slider`, `button`, `buttons`, `textField`, `dropdown`, `text`, `muted`, `divider`, `widget`, `custom`. See [Menu pages](menu-pages.md).
+
+### SidePanel
+
+| Member | Meaning |
+| --- | --- |
+| `root(title, content)`, `root(title, icon, content)` | Base view. |
+| `open(key, title, content)`, `open(key, title, icon, content)` | View on top of the current one. |
+| `show(key, title, icon, content)` | Replaces the history with one view. |
+| `boolean canGoBack()`, `back()`, `clear()` | History. |
+| `View current()`, `String currentKey()` | The view on screen. |
+| `refresh()` | Builds the current view again. |
+| `boolean available()` | The panel is shown next to the page. |
+| `boolean active()` | The page put anything into the panel. |
+| `record View(key, title, icon, content)` | One view. |
+
+### SubPage
+
+Since revision 2.
+
+| Member | Meaning |
+| --- | --- |
+| `static SubPage of(key, title, icon)` | New sub page. |
+| `header(content)` | Above every entry. |
+| `content(content)` | Content without entries. |
+| `item(title, icon, content)` | Sidebar entry. |
+| `action(title, icon, action)` | Sidebar entry that runs an action. |
+| `select(index)` | Entry shown first. |
+| `record Item(title, icon, content, action)` | One entry. `isAction()` |
+
+### SimpleScreen
+
+| Member | Meaning |
+| --- | --- |
+| `SimpleScreen(String title, UiScreen parent, Consumer<PageBuilder> builder)` | Ore screen with a scrolling page. `parent` may be `null`. |
+| `maxWidth(int w)` | Width of the page, default 360. |
+| `rebuild()` | Runs the builder again. |
+
+## dev.utily.api.ui.template
+
+Since revision 3. Explanations and examples: [Page templates](templates.md).
+
+### Option
+
+Base of every option. `Option<T, O>`: `T` is the value type, `O` the option's own type.
+
+| Member | Meaning |
+| --- | --- |
+| `label(text)`, `description(text)`, `defaultValue(value)` | What is shown, the reset value. |
+| `visibleWhen(condition)`, `enabledWhen(condition)` | Shown / greyed out. |
+| `onChange(listener)`, `keywords(words...)` | Change listener, more search words. |
+| `key()`, `label()`, `description()`, `defaultValue()`, `value()` | Reading. |
+| `visible()`, `enabled()`, `changed()`, `matches(query)` | State. |
+| `reset()` | Back to the default. |
+| `Widget widget()` | The row. Override it for an own kind. |
+| `changedHook(runnable)` | Used by templates to save after changes. |
+
+### Options
+
+Factories. Basic kinds: `toggle`, `slider`, `choice` (three forms), `color`, `text`, `number`, `button`, `note`, `custom`. Presets: `enabled`, `percent`, `volume`, `seconds`, `blocks`, `anchor`. Kinds: `ToggleOption`, `SliderOption` (`format`, `range`), `ChoiceOption` (`name`, `without`, `with`), `ColorOption`, `TextOption` (`placeholder`, `filter`, `maxLength`), `NumberOption`, `ButtonOption` (`variant`, `icon`), `NoteOption`, `CustomOption`.
+
+### OptionList
+
+| Member | Meaning |
+| --- | --- |
+| `category(id, title, description)`, `category(id)` | Get or make a category. |
+| `categories()`, `moveCategory(id, index)`, `removeCategory(id)` | Categories. |
+| `find(key)`, `find(key, kind)`, `replace(key, option)`, `move(key, categoryId)`, `remove(key)`, `all()` | Options. |
+| `Category.add(option)`, `add(index, option)`, `addAfter(key, option)`, `options()`, `title(..)`, `description(..)` | One category. |
+
+### SettingsTemplate, ListTemplate, InfoTemplate, DashboardTemplate
+
+Each is a `Consumer<PageBuilder>`: pass it to `Pages.Spec.content`, or call `build(page)` in your own page. Their setters are listed on [Page templates](templates.md).
+
+## Revision 4
+
+### UtilyApi (new)
+
+| Member | Meaning |
+| --- | --- |
+| `ThemeRegistry themes()` | Themes and theme tokens. See [Themes](themes.md). |
+| `ItemRegistry items()` | Items: list, names, search, drawing. See [Items](items.md). |
+| `IconRegistry icons()` | Icons from pixels, textures and fonts; shared icons. |
+| `NotificationRegistry notifications()` | Cards in Utily's notification feed. |
+| `TooltipRegistry tooltips()` | Lines in item tooltips. |
+| `KeyRegistry keys()` | Key actions on Utily's key page. |
+| `ContainerOverlayRegistry overlays()` | Additions to container screens. |
+| `WorldMarkers markers()` | Marks in the world. |
+| `SearchRegistry search()` | Results in the menu search. |
+
+All `register` calls return a `Registration` (`unregister()`; `Registration.NONE` when refused).
+
+### dev.utily.api.hud (new)
+
+| Type | Members |
+| --- | --- |
+| `HudKit` | `panel`, `card`, `divider`, `text`, `muted`, `title`, `value`, `badge`, `progress`, `keyHint`, `icon`, `item`, `itemStack`, `arrow`, `triangle`, `fit`, `textWidth`; colors `text()`, `muted()`, `accent()`, `good()`, `warn()`, `bad()`, `info()`, `fade(argb)`, `alpha()`; static `number(v)`, `duration(ms)`, `badgeWidth`, `keyHintWidth`. |
+| `HudBox` | Leaves `text`, `muted`, `bold`, `item`, `itemStack`, `icon`, `badge`, `keyHint`, `progress`, `divider`, `space`, `custom`; containers `column`, `row`, `spread`, `panel`, `card`; modifiers `pad`, `minWidth`, `faded`; `width()`, `height()`, `render(kit, x, y, w)`, `render(canvas, x, y)`. |
+| `HudBoxElement` | `HudBoxElement(id, title)`, `build(editing)`, `invalidate()`. |
+| `HudAnim` | `now`, `progress`, `easeOut`, `easeIn`, `easeInOut`, `fadeInOut`, `approach`, `pulse`. |
+| `HudCardStack<T>` | `HudCardStack(max)`, `fade`, `gap`, `slide`, `push`, `remove`, `clear`, `isEmpty`, `values`, `box(anchor, view)`. |
+| `HudElementSettings` | `exists`, `enabled`, `anchor`, `offsetX`, `offsetY`, `position`, `scale`, `look`, `background`, `backgroundOpacity`, `textColor`, `options`, `option`, `reset`, `resetLook`, `resetOptions`. |
+| `HudEvent` | `elementId()`, `kind()` (`ENABLED`, `POSITION`, `SCALE`, `LOOK`, `OPTION`, `RESET`, `EDITOR`), `optionKey()`. |
+| `HudRegistry` (new calls) | `box(id, title, build)`, `settings(id)`, `openEditor(selectId)`, `openSettings(id)`, `editorGrid`, `editorSnap`, `onChange(id, listener)`, static `editorOpen()`. |
+| `HudElement` (new) | `look()` with `Look.ALL`, `TEXT_ONLY`, `BACKGROUND_ONLY`, `FIXED`, `withDefaults(style)`. |
+| `HudSettings` (new) | `option(option)`, `category(id, title, description)`, `options(list)`, `optionList()`, `stored(key, default)`. |
+| `HudCanvas` (new) | `anchor()`, `kit()`. |
+
+### dev.utily.api.ui (new)
+
+| Type | Members |
+| --- | --- |
+| `UiRegistry` (new calls) | `registerScreen(id, factory)`, `registerPages(id, build)`, `unregisterScreen(id)`, `screens()`, `open(id, args)`, `open(id)`, `group(id, title, Icon)`. |
+| `ScreenContext` | `id()`, `args()`, `parent()`, `get(key)`, `string(key, fallback)`, `integer(key, fallback)`, `flag(key)`. |
+| `Dialogs` | `info`, `confirm`, `prompt`, `choose`, `pickItem`, `custom`, `contextMenu`; `MenuEntry.of`, `separator`, `disabled`, `enabled`, `destructive`. |
+| `Icon` | `id()`, `width()`, `height()`, `draw(gfx, x, y, argb)`. |
+| `IconRegistry` | `register(id, icon)`, `get(id)`, `find(id)`, `ids()`, `sprite(...)`, `glyph(...)`, `pixels(...)`. |
+| `UtilyPage` (new) | `glyph()`, `opensScreen()`. |
+| `Pages.Spec` (new) | `icon(Icon)`, `opens(screenId)`. |
+| `SubPage`, `SidePanel` (new) | Overloads that take any `Icon`. |
+| `Options` (new kinds) | `secret`, `item` (`ItemOption`), `key` (`KeyOption`), `list` (`ListOption`); `TextOption.secret()`. |
+
+### Other packages
+
+| Type | Members |
+| --- | --- |
+| `ItemRegistry`, `ItemInfo` | `all`, `get`, `exists`, `name`, `search`, `ready`, `draw`, `drawStack`, `idOf`; `ItemInfo(id, name, modId, modName, tab)`. |
+| `ThemeRegistry` | `all`, `get`, `current`, `hud`, `hudFollowsMenu`, `set`, `setHud`, `register`, `unregister`, `tokens`, `registerToken`, `color`, `hudColor`, `number`, `flag`, `choice`, `value(theme, token)`, `onChange`, `toJson`, `fromJson`. |
+| `Theme` | `create(id, name)`, `name`, `author`, `description`, `base`, `color`, `number`, `flag`, `choice`, `set`, `remove`, `values`, `raw`, `copy`; `DEFAULT_ID`. |
+| `ThemeToken` | `color`, `number`, `flag`, `choice` factories, `withLabel`; `id`, `kind`, `group`, `defaultValue`, `choices`, `min`, `max`. |
+| `NotificationRegistry`, `Notification` | `show`, `dismiss`, `clear`, `current`, `visible`; `of`, `line`, `lines`, `itemRow`, `footer`, `item`, `stack`, `icon`, `accent`, `duration`, `key`, `progress`, `onClick`. |
+| `TooltipRegistry`, `TooltipLine` | `register(id, title, provider)`, `unregister`, `ids`, `enabled`, `setEnabled`; `Context(itemId, stack, advanced, shiftDown)`; `TooltipLine.of`, `color`, `accent`, `muted`. |
+| `KeyRegistry` | `register(KeyAction)`, `unregister`, `display`, `binding`, `bound`, `ids`; `KeyAction.of(id, title, defaultKey, run)`, `group`. |
+| `ContainerOverlayRegistry` | `register(id, placement, overlay)`, `unregister`, `ids`, static `outlineSlot`; `Placement`, `ContainerInfo`, `SlotInfo`, `ContainerOverlay` (`build`, `tooltip`, `click`, `paint`). |
+| `WorldMarkers` | `add`, `remove`, `removeGroup`, `clear`, `all`, `provider`, `nearest`; `Marker.block`, `Marker.area` and its settings; `Nearest(marker, distance, bearing, countInDimension)`. |
+| `SearchRegistry` | `register(id, title, provider)`, `unregister`, `ids`, `search`, `open`, static `score`; `Result.of`, `subtitle`, `icon`, `item`, `score`. |
+
+## Revision 5
+
+| Type | Members |
+| --- | --- |
+| `UtilyApi` (new) | `IndexRegistry index()`. See [Utily Index](index-api.md). |
+| `IndexRegistry` | `versions`, `currentVersion`, `all(kind)`, `get(kind, id)`, `search(query, kinds, limit)`, `versionsOf`, `existsIn`, `idsIn`, `hasImage`, `imageFile`, `draw(gfx, ...)`, `draw(canvas, ...)`, `progress`, `rebuild`, `onChange`; `Kind` (`ITEM`, `BLOCK`, `EFFECT`, `ENTITY`, `key()`, `of(key)`), `Entry(kind, id, name, modId, modName, group)`, `Progress(running, done, total, waiting, current)` with `fraction()`. |
+| `Gfx` (new) | `itemLive`, `effectLive`, `entityLive`: render a thing now, without Utily Index's picture. `item` draws the picture when it is made. |
+| `UiRegistry` (new) | `groupPage(groupId, pageId)`: the page a category button shows in the content area. |
+
+## Revisions 6 to 9
+
+| Type | Members |
+| --- | --- |
+| `UtilyApi` (6, 9) | `SandboxRegistry sandbox()`, `InventoryRegistry inventory()`. |
+| `SandboxRegistry` (6) | `value(id, description, supplier)`, `post(id, data)`, `active()`. See [Utily Sandbox](sandbox.md). |
+| `SubPage` (7) | `up(pageId)`, `up()`. See [Screens and navigation](screens.md). |
+| `IndexRegistry` (8) | `Kind.CUSTOM`, `customItems()`, `CustomItem(key, baseId, name, lore, server, firstSeen, lastSeen, seen, model, customModelData, seenIn)` (the last three since 10). |
+| `HudElement` (9) | `visibility()`, `menu()`, `command()`. |
+| `HudVisibility` (9) | `HudVisibility(chat, inventory, other)` with `null` = global; `GLOBAL`, `PLAYING_ONLY`, `WITH_INVENTORY`. |
+| `HudMenu` (9) | `HudMenu(scope, title)`; `own()`, `containers()`, `all()`, `titled(text)`, `matches(own, title)`; `OWN`, `CONTAINERS`, `ALL`. |
+| `HudCanvas.Style` (9) | `mainColor`, `secondColor`, `accentColor`, `bold`, `withColors(main, second, accent, bold)`. |
+| `HudText` (9) | `parse(markup)` to `Run(text, color, flags)`, `escape`, `plain`, `isHex`, `isTagName`, `hex`; `ROLES`, `BOLD`, `ITALIC`, `UNDERLINE`, `STRIKE`. |
+| `HudKit` (9) | `main`, `second`, `color(name)`, `rich`, `richWidth`, `richWidthOf`, `richValue`, `stack`, `indexIcon`. |
+| `HudBox` (9) | `rich`, `bar`, `stack`, `grid`, `icon(kind, id, size)`, `when`. |
+| `ThemeRegistry` (9) | `HUD_TAG`, `hudTags()`, `hudTag(name, fallback)`. |
+| `InventoryRegistry` (9) | `player()`, `onChange(listener)`, `lastContainer()`, `remembered(dimension, x, y, z)`, `remembered(server, dimension, x, y, z)`, `rememberedHere(max)`. See [Inventory API](inventory-api.md). |
+| `InventoryView` (9) | `main`, `selected`, `hand`, `armor`, `offhand`, `cursor`, `open`, `version`, `all`, `count`, `find`, `free`, `source`, `slot`. |
+| `ContainerView` (9) | `title`, `type`, `slots`, `place`, `seen`, `count`, `find`; `Place(server, dimension, x, y, z, block)`, `same`. |
+| `Stack` (9) | `id`, `key`, `count`, `isEmpty`, `name`, `lore`, `damage`, `maxDamage`, `durability`, `enchantments`, `rarity`, `glint`, `tags`, `handle`; `EMPTY`, `of(...)`. |
+| `ItemQuery` (9) | `of(text)`, `test(stack)`, `count(stacks)`, `find(stacks)`. |
+| `InventoryChange` (9) | `stack`, `delta`, `reason`, `place`, `id`, `key`, `gained`; `PICKUP`, `DROP`, `CRAFT`, `CONTAINER`, `BREAK`, `USE`, `OTHER`, `REASONS`. |
+| `ItemGrid`, `PageBuilder.SectionBuilder` (9) | `ItemGrid.stacks(supplier)`, `ItemGrid.tooltip(stack)`, `onClick`; `SectionBuilder.stacks(supplier, columns)`. |
+
+---
+
+<!-- source: en/faq.md -->
+
+# FAQ
+
+## Does my mod need Utily to run?
+
+No, as long as you only touch Utily classes from your `utily` entrypoint class. Declare Utily under `suggests` in `fabric.mod.json`. See [Getting started](getting-started.md).
+
+## When is my plugin called?
+
+Once, on the client, after the game has finished loading. Translations are available then.
+
+## Where are the player's HUD settings saved?
+
+In Utily's settings database (`config/utily/utily.db`, or the player's Sync profile), one entry per element id; without SQLite in `config/utily.json` under `hud`. Position, size, visibility, look and the values of your element settings are stored there. You don't need to save anything yourself. See [Storage & Sync](storage.md).
+
+## Why is my HUD element not shown?
+
+Check these points:
+
+- The player may have switched it off. `enabledByDefault()` decides the first state.
+- `hasContent()` returns `false`, or a `text(...)` supplier returns an empty string.
+- `render` threw an exception. Utily then switches the element off and logs the error.
+- HUD elements are only drawn while a world is open.
+- A menu is open and the player (or your `visibility()`) hides the element there.
+- It is an inventory element (`menu()`): those only show next to an open menu with slots.
+
+## Why is my element listed under "External elements"?
+
+Every element whose id does not start with `utily:` belongs to another mod. Utily lists those apart from its own elements. If your mod is an addon, its elements carry the addon tags there.
+
+## How do I make my mod an official addon?
+
+Official addons are Utily's own optional parts. Their mod id starts with `utily-`. Other mods are always shown as external addons, even with `"addon": "internal"`. See [Addons](addons.md).
+
+## Can I use translation keys?
+
+Yes for the title of `text(...)` and `lines(...)` elements and for labels, descriptions and choice values in `HudSettings`. Titles of your own `HudElement` and `UtilyPage` are shown as you return them, so translate them yourself.
+
+## Which Minecraft versions are supported?
+
+Utily runs on Minecraft 1.21.11, 26.1.2, 26.2 and 26.3, with Fabric Loader 0.17.0 or newer. The API is the same on all of them. Build against the Utily jar for the version you target.
+
+## Can my mod read or move items?
+
+Read: yes, through the [Inventory API](inventory-api.md) (the player's own inventory, the open menu, containers they opened). Move: no. Nothing in Utily's API clicks slots or moves items.
+
+## Can my mod be switched on and off without a restart?
+
+Often, yes. See [Live engine](live-engine.md) for what needs a restart and how to avoid it.
