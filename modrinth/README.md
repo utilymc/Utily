@@ -36,7 +36,9 @@ headers). Preview videos can go back in later as YouTube embeds (`<iframe>` with
 
 ## Release 1.0.0
 
-`release-1.0.0.md` is the changelog of the version on Modrinth (the same text for all four jars). The jars come from
+`release-1.0.0.md` is the changelog of the version on Modrinth (the same text for all four jars): between the short
+notes of the popup and the detailed page, with its own banner and a slim divider per area. The banner's scene, tagline,
+tags and dividers are set in `RELEASES` in `tools/modrinth/make_assets.py`. The jars come from
 `gradlew release -Pchannel=beta` and then `gradlew release -Pchannel=stable` on the same commit (a stable release is
 built from exactly the commit of the last beta), into `build/release/stable/1.0.0/`.
 
@@ -48,6 +50,8 @@ built from exactly the commit of the last beta), into `build/release/stable/1.0.
 | `glance.png` | "At a glance": every area as a tile |
 | `section-*.png` | One header per section |
 | `button-wiki.png`, `button-versions.png` | Link buttons under the intro |
+| `release-<version>.png` | Top of a release text: the version's own scene with logo, version, tags and Minecraft versions |
+| `release-<version>-<id>.png` | Slim dividers between the areas of a release text |
 | `icon.png` | Project icon |
 
 The gallery on Modrinth (screenshots of the menu, the HUD editor, the mod manager, themes and the Index) still needs
