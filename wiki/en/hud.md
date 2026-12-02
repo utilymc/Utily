@@ -70,7 +70,7 @@ If `render` throws an exception, Utily logs it and switches the element off. The
 
 ## HudCanvas
 
-`HudCanvas` draws in Ore UI style. All coordinates are local to the element.
+`HudCanvas` draws in Utily's style. All coordinates are local to the element.
 
 | Method | Meaning |
 | --- | --- |

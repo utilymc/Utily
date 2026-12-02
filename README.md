@@ -1,6 +1,6 @@
 # Utily
 
-Utily is a client mod for Minecraft (Fabric): its own Ore UI style menu, a mod manager, a HUD editor, themes and
+Utily is a client mod for Minecraft (Fabric): its own menu, a mod manager, a HUD editor, themes and
 tools for every day. This repository holds what is open about it: the release notes Utily shows in the game and the
 wiki with the API documentation for mod developers. The mod's source code is not here.
 

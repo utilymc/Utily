@@ -393,10 +393,10 @@ Der vorige Entwicklungsstand konnte direkt beim Start abstürzen, während er di
 - Das Pausenmenü behält seinen kleinen Knopf oben rechts.
 - Dasselbe Pixel-Bild ist Utilys neues Logo.
 
-## 2026-11-25 07:01 · Erster Stand: Ore-UI-Menü, HUD, Blickrichtung, Eingabe-Sperre und Mod Manager
+## 2026-11-25 07:01 · Erster Stand: Menü, HUD, Blickrichtung, Eingabe-Sperre und Mod Manager
 <!-- commit: 3470c30 · kind: new -->
 
-- Utilys eigene Oberfläche nach den Regeln von Ore UI, mit einer API für HUD-Elemente und Seiten anderer Mods.
+- Utilys eigene Oberfläche, mit einer API für HUD-Elemente und Seiten anderer Mods.
 - **Blickrichtung**: genau setzen, speichern und per Taste laden.
 - **Eingabe-Sperre** für Maus- und Tasteneingaben im Spiel.
 - **Mod Manager** mit Modrinth: Suche, Details, Installation und Updates.

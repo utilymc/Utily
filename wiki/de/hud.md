@@ -70,7 +70,7 @@ Wirft `render` eine Exception, schreibt Utily sie ins Log und schaltet das Eleme
 
 ## HudCanvas
 
-`HudCanvas` zeichnet im Ore-UI-Stil. Alle Koordinaten beziehen sich auf das Element.
+`HudCanvas` zeichnet in Utilys Stil. Alle Koordinaten beziehen sich auf das Element.
 
 | Methode | Bedeutung |
 | --- | --- |

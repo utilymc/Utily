@@ -2,7 +2,7 @@ Utily 1.0.0 is the first version. This page explains everything it brings, area 
 
 ## Menu and look
 
-- Utily has its own menu in the style of Minecraft's Ore UI: a sidebar with every page, the content in the middle and details on the right.
+- Utily has its own menu: a sidebar with every page, the content in the middle and details on the right.
 - Utily draws its text in its own font, so it looks the same with every resource pack.
 - On the title screen Utily is a small symbol button next to the other symbol buttons; in the pause menu it sits in the top right corner. Both work in LabyMod too.
 - A **search field** at the top of the sidebar finds pages, HUD elements, themes and keys. Mods can add their own results.

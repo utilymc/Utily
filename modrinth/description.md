@@ -1,8 +1,6 @@
 ![Utily](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/header.png)
 
-**Utily** gives Minecraft a menu in the style of Ore UI and puts everyday tools into it: a mod manager that switches mods while the game runs, a HUD editor, themes, an index of everything in the game and more. Everything looks and works the same way, in one place, with one key.
-
-{preview_vid.1}
+**Utily** is a client-side Fabric mod that gives Minecraft one menu of its own and puts everyday tools into it: a mod manager that switches mods while the game runs, a HUD editor, themes, a steady field of view, an index of everything in the game and your own HUD trackers. Everything looks and works the same way, in one place, with one key.
 
 [![Wiki and API docs](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/button-wiki.png)](https://github.com/utilymc/Utily/tree/main/wiki) [![Release notes](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/button-versions.png)](https://github.com/utilymc/Utily/tree/main/versions)
 
@@ -14,19 +12,15 @@
 - Client side only. Servers don't need it.
 - Utily ships no Minecraft textures. Every picture is made on your computer.
 
-![Menu in Ore UI style](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-menu.png)
+![One menu](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-menu.png)
 
-{preview_vid.2}
-
-- A **sidebar** with every page, the content in the middle and details on the right, like Minecraft's Ore UI.
+- A **sidebar** with every page, the content in the middle and details on the right.
 - Utily draws its text in **its own font**, so it looks the same with every resource pack.
 - A **search field** finds pages, HUD elements, themes and keys. Other mods can add their own results.
 - Open it from the **Utily button** on the title screen or in the pause menu, or with a key. It opens exactly where you left it.
 - The **settings** start with one tile per area and open each area as a page with foldable categories.
 
 ![Mod manager](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-mods.png)
-
-{preview_vid.3}
 
 - **Search, install and update** mods, resource packs, shaders, data packs and modpacks from Modrinth, with pictures, versions and the changes of every version.
 - **Switch mods on and off**, many of them **live, without a restart**. Utily's live engine even adds mods that use mixins while the game runs. Mods that add blocks or items, register keys of their own, change the game's access rules or bring their own libraries wait for the next start; Utily tells you why.
@@ -42,8 +36,6 @@
 
 ![HUD editor](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-hud.png)
 
-{preview_vid.4}
-
 - **Place every HUD element** by dragging: a grid of 2 to 32 pixels, snapping to other elements and the middle of the screen, arrow keys for single pixels.
 - Utily's elements and those of other mods in one list, each with a **preview**, its position, look and settings.
 - **Show elements where you need them**: in the chat, over inventories and containers, or in other menus.
@@ -53,8 +45,6 @@
 - A **notification feed** for messages from Utily and other mods, placed and styled like any element.
 
 ![Themes and texts](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-themes.png)
-
-{preview_vid.5}
 
 - Five built-in themes: **Ore**, **Dark / OLED**, **Light**, **High contrast** and **Classic** (Minecraft's font with a shadow).
 - Make **your own themes** in a live editor: every colour, gap, the corner shape, the text shadow and the font.
@@ -70,16 +60,12 @@
 
 ![Utily Index](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-index.png)
 
-{preview_vid.6}
-
 - Every **item, block, status effect and mob** of the game and of your mods, with the Minecraft versions each one exists in.
 - The **pictures are made on your computer** in the background and **follow your resource packs**: only what really changed is drawn again.
 - **Server items**: items with a model of their own that you see on a server are kept per server, with a picture, also when the server changes its pack for a new season. Filter by where you saw them, search with `cmd:` and `model:`.
 - Browse and search everything; a click copies the id.
 
 ![Utily Sandbox](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-sandbox.png)
-
-{preview_vid.7}
 
 - Your own **HUD elements, trackers, counters and logs** from small JSON packs, without writing a mod.
 - **Formulas, variables, rules** (keys, chat lines, titles, broken blocks, picked up items …), counters with time windows, logs with CSV export, buttons and a page of their own.
@@ -117,8 +103,8 @@ The documentation is in English and German: [Wiki and API docs](https://github.c
 
 ## Good to know
 
-- **Requirements**: Fabric Loader 0.17 or newer, Fabric API, Java 21 (Minecraft 1.21.11) or Java 25 (26.x).
+- **Requirements**: Fabric Loader 0.17 or newer, Fabric API, Java 21 (Minecraft 1.21.11) or Java 25 (26.x). **Mod Menu** is optional; other mods' settings show inside Utily only with it.
 - **Hotwire**: if it is installed too, Utily asks once which mod manager you want to use. You can change it later.
-- **Internet**: Utily talks to Modrinth for the mod manager and loads its release notes from [github.com/utilymc/Utily](https://github.com/utilymc/Utily). It sends no personal data.
+- **Internet**: Utily talks to Modrinth for the mod manager (searching, mod pages, downloads into your mods folder) and loads its release notes from [github.com/utilymc/Utily](https://github.com/utilymc/Utily). Pictures and video previews that a mod page shows are loaded from where that page points (for example GitHub or YouTube). Utily only downloads; it sends no personal data and uploads nothing.
 - **Languages**: English and German.
 - **License**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0): free for any noncommercial use; no redistribution, no changes or works based on it. Your own mods that use Utily's API are allowed, also commercial ones, as long as they don't contain or change Utily, nothing paid is tied to Utily and Utily isn't limited ([conditions](https://github.com/utilymc/Utily/blob/main/LICENSE.md)).

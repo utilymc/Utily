@@ -1,6 +1,6 @@
 # Utily API
 
-> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with an Ore UI styled menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 10) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
+> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with its own menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 10) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
 
 - Java packages: `dev.utily.api`, `dev.utily.api.hud`, `dev.utily.api.ui`, `dev.utily.api.ui.template`, `dev.utily.api.item`, `dev.utily.api.theme`, `dev.utily.api.notify`, `dev.utily.api.tooltip`, `dev.utily.api.keys`, `dev.utily.api.overlay`, `dev.utily.api.world`, `dev.utily.api.search`, `dev.utily.api.index`, `dev.utily.api.inventory`, `dev.utily.api.sandbox`.
 - Entry point: Fabric entrypoint `utily` implementing `dev.utily.api.UtilyPlugin`; or `UtilyApi.get()` after client init.
@@ -13,7 +13,7 @@
 
 # Utily-API
 
-Utily ist eine clientseitige Fabric-Mod für Minecraft 1.21.11 und 26.1 bis 26.3. Sie bringt ein eigenes Menü im Ore-UI-Stil mit, ein HUD mit Drag-and-drop-Editor, einen Mod-Manager und eine Einstellungsansicht für andere Mods. Andere Mods können über die Utily-API darauf aufbauen.
+Utily ist eine clientseitige Fabric-Mod für Minecraft 1.21.11 und 26.1 bis 26.3. Sie bringt ein eigenes Menü mit, ein HUD mit Drag-and-drop-Editor, einen Mod-Manager und eine Einstellungsansicht für andere Mods. Andere Mods können über die Utily-API darauf aufbauen.
 
 Diese Dokumentation ist für Mod-Entwickler. Sie beschreibt API-Revision 10 (Utily 1.0.0).
 
@@ -268,7 +268,7 @@ Wirft `render` eine Exception, schreibt Utily sie ins Log und schaltet das Eleme
 
 ## HudCanvas
 
-`HudCanvas` zeichnet im Ore-UI-Stil. Alle Koordinaten beziehen sich auf das Element.
+`HudCanvas` zeichnet in Utilys Stil. Alle Koordinaten beziehen sich auf das Element.
 
 | Methode | Bedeutung |
 | --- | --- |
