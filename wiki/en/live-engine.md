@@ -28,6 +28,7 @@ Utily puts the jar on the game's class path, tells Fabric Loader about it and ru
 | Redirects game code (`@Redirect`) | The same for redirected calls. |
 | Uses an injector Utily can't switch off live | Some third-party injectors. |
 | Changes access rules in the game | Access wideners only work at start. |
+| Adds its own keys | Fabric only takes new key mappings before the game's options exist. |
 | Its mixins can't go in while the game runs | A loaded class would change its shape in a way the JVM refuses: another superclass or interfaces, removed fields or methods, a new constructor, changed modifiers, a new abstract or synchronized method, or a method that overrides one of a superclass. |
 | Needs, bundles or breaks another mod | Its dependencies must run first; incompatible mods stay apart. |
 

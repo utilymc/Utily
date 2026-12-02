@@ -28,6 +28,7 @@ Utily legt die Jar auf den Klassenpfad des Spiels, meldet sie bei Fabric Loader 
 | Leitet Spielcode um (`@Redirect`) | Dasselbe für umgeleitete Aufrufe. |
 | Nutzt einen Injector, den Utily nicht live abschalten kann | Manche Injectors anderer Bibliotheken. |
 | Ändert Zugriffsregeln im Spiel | Access Widener wirken nur beim Start. |
+| Fügt eigene Tasten hinzu | Fabric nimmt neue Tastenbelegungen nur an, bevor die Spieloptionen bestehen. |
 | Ihre Mixins lassen sich im laufenden Spiel nicht einsetzen | Eine geladene Klasse würde ihre Form auf eine Weise ändern, die die JVM ablehnt: andere Oberklasse oder Interfaces, entfernte Felder oder Methoden, ein neuer Konstruktor, geänderte Modifier, eine neue abstrakte oder synchronisierte Methode oder eine Methode, die eine der Oberklasse überschreibt. |
 | Braucht, bündelt oder verträgt sich nicht mit einer anderen Mod | Abhängigkeiten müssen zuerst laufen; unverträgliche Mods bleiben getrennt. |
 

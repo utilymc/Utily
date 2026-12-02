@@ -12,4 +12,6 @@ wiki with the API documentation for mod developers. The mod's source code is not
 
 Utily is on Modrinth.
 
-Everything here is under the [PolyForm Strict License 1.0.0](LICENSE.md).
+Everything here is under the [PolyForm Strict License 1.0.0](LICENSE.md), with one additional permission: you may make
+and publish your own mods that use Utily's API, also commercial ones, as long as they don't contain or change Utily,
+nothing paid is tied to Utily and Utily isn't limited. The conditions are at the top of [LICENSE.md](LICENSE.md).

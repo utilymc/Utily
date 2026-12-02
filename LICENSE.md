@@ -1,5 +1,33 @@
 Required Notice: Copyright (c) 2026 Utily (https://github.com/utilymc/Utily)
 
+Utily is under the PolyForm Strict License 1.0.0 below, with one additional permission for mods that use its API.
+
+# Additional permission: mods that use the Utily API
+
+In addition to the license below, the licensor gives you permission to make and distribute your own mod that uses
+Utily's API: compiling against the Utily jar, calling its API, naming Utily as a required or optional dependency and
+registering as a Utily addon. This does not make your mod a "new work based on the software" that the license below
+forbids. Your mod may be free or commercial: it may, for example, sell cosmetics or show advertising of its own.
+
+These conditions apply, and the permission ends for a mod that breaks one of them:
+
+1. **No Utily inside.** Your mod and what you publish with it (downloads, repositories, modpacks you make for it) do
+   not contain Utily or any part of it: no jar, code, pictures, fonts or texts. Players get Utily from its own pages.
+   Keep the jar you compile against out of what you publish (for example, list `libs/` in `.gitignore`).
+2. **Utily stays unchanged.** Your mod does not change, patch, decompile or copy Utily, and reaches it only through
+   its public API (`dev.utily.api`).
+3. **Nothing paid is tied to Utily.** What your mod sells, charges for or advertises never goes through Utily and is
+   never part of it: no advertising or offers in Utily's menu, pages, HUD elements, notifications or other places your
+   mod adds through the API, no Utily feature, theme, HUD element or page that only paying players get, and no payment,
+   account or advertising standing before anything that uses Utily.
+4. **Utily is not limited.** Your mod does not switch off, hide, slow down, restrict or take over Utily or any of its
+   features, and does not stop players or other mods from using them.
+5. **Your mod speaks for itself.** It does not claim or suggest to be made, endorsed or sold by Utily. Utily's name
+   and logo may only say that your mod works with Utily or needs it.
+
+Everything else about Utily itself stays as the license below says: free for noncommercial use, no distributing it and
+no changes or new works based on it.
+
 # PolyForm Strict License 1.0.0
 
 <https://polyformproject.org/licenses/strict/1.0.0>

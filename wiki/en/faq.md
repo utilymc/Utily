@@ -46,3 +46,7 @@ Read: yes, through the [Inventory API](inventory-api.md) (the player's own inven
 ## Can my mod be switched on and off without a restart?
 
 Often, yes. See [Live engine](live-engine.md) for what needs a restart and how to avoid it.
+
+## May I publish or sell a mod that uses Utily's API?
+
+Yes. Utily is under PolyForm Strict 1.0.0 with an additional permission for mods that use its API: you may publish them, free or commercial (cosmetics for sale, advertising of your own). The conditions: your mod doesn't contain Utily or any part of it (keep the jar you compile against out of what you publish), it uses Utily only through `dev.utily.api` and doesn't change it, nothing it sells or advertises goes through Utily or locks a Utily feature, it doesn't limit Utily or its features, and it doesn't pretend to come from Utily. The full text is at the top of [LICENSE.md](https://github.com/utilymc/Utily/blob/main/LICENSE.md).
