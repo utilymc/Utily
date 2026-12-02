@@ -1,7 +1,7 @@
 # Utily on Modrinth
 
 Everything for Utily's project page on Modrinth. The pictures are drawn by `tools/modrinth/make_assets.py` in Utily's
-own UI style (Ore UI colours and bevels, Utily's pixel font, Utily's 8 × 8 icons) and served from the public
+own UI style (Utily's colours and bevels, its pixel font, Utily's 8 × 8 icons) and served from the public
 repository (`raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/…`), so they show once it is pushed.
 
 ```
@@ -15,33 +15,30 @@ python tools/public/export.py            copies modrinth/ into the public reposi
 | --- | --- |
 | Name | Utily |
 | Slug | `utily` |
-| Summary | An Ore UI style menu with a mod manager that switches mods live, a HUD editor, themes, a steady field of view, an index of every item and your own HUD trackers. |
+| Summary | One menu for everything: a mod manager that switches mods live, a HUD editor, themes, a steady field of view, an index of every item and your own HUD trackers. |
 | Icon | `images/icon.png` (512 × 512) |
-| Categories | Utility, Management, Decoration (additional: Library, Game Mechanics) |
+| Categories | Utility, Management, Library (no Decoration: Utily adds no blocks or items) |
 | Environment | Client: required · Server: unsupported |
 | Loader | Fabric |
-| Versions | 1.21.11, 26.1.2, 26.2, 26.3 |
-| Dependencies | Fabric API (required), Hotwire (optional) |
+| Versions | One Modrinth version per jar: `1.0.0+1.21.11`, `1.0.0+26.1.2`, `1.0.0+26.2`, `1.0.0+26.3`, each with its own game version, release channel Release |
+| Dependencies | Fabric API (required), Mod Menu (optional: other mods' settings inside Utily), Hotwire (optional) |
 | Wiki | https://github.com/utilymc/Utily/tree/main/wiki |
 | Source | none (the source code is not public) |
-| License | PolyForm Strict 1.0.0 (`PolyForm-Strict-1.0.0`): use for any noncommercial purpose, no redistribution, no changes or works based on it |
+| License | `PolyForm-Strict-1.0.0` with the license URL https://github.com/utilymc/Utily/blob/main/LICENSE.md (PolyForm Strict plus the additional permission for mods that use the API) |
+| Content disclosures | "Contains AI-generated content" where Modrinth's rules 6.1 apply: the description, summary and release text were written with AI help; the pictures are drawn by scripts (no image model) |
 
 ## Description
 
-`description.md` is the page body. Wherever a preview video goes there is a placeholder `{preview_vid.N}`:
+`description.md` is the page body: what Utily does, why to use it and what to know before downloading (Modrinth
+content rules 2.1). It has a plain text for every picture (the bullets under each section header, alt texts on the
+headers). Preview videos can go back in later as YouTube embeds (`<iframe>` with
+`https://www.youtube-nocookie.com/embed/<id>`), one after each section header; `videos.md` says which video goes where.
 
-| Placeholder | Section | What it should show |
-| --- | --- | --- |
-| `{preview_vid.1}` | Top | A short tour: open the menu, a few pages, a theme switch |
-| `{preview_vid.2}` | Menu | Sidebar, search, settings tiles, opening where you left |
-| `{preview_vid.3}` | Mod manager | Search a mod, install it, switch it on live |
-| `{preview_vid.4}` | HUD editor | Drag elements on the grid, snapping, colours, visible in the inventory |
-| `{preview_vid.5}` | Themes | Switch themes, edit one live, own HUD theme |
-| `{preview_vid.6}` | Utily Index | Browse and search, pictures following a resource pack, server items |
-| `{preview_vid.7}` | Sandbox | An example pack: tracker on the HUD, counter, log |
+## Release 1.0.0
 
-Modrinth embeds YouTube videos with `<iframe>` (`https://www.youtube-nocookie.com/embed/<id>`); a GIF or WebP also
-works as a picture.
+`release-1.0.0.md` is the changelog of the version on Modrinth (the same text for all four jars). The jars come from
+`gradlew release -Pchannel=beta` and then `gradlew release -Pchannel=stable` on the same commit (a stable release is
+built from exactly the commit of the last beta), into `build/release/stable/1.0.0/`.
 
 ## Pictures
 

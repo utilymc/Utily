@@ -393,10 +393,10 @@ The previous development build could crash right at the start while it loaded th
 - The pause menu keeps its small button in the top right corner.
 - The same pixel picture is Utily's new logo.
 
-## 2026-11-25 07:01 · First build: Ore UI menu, HUD, view direction, input lock and mod manager
+## 2026-11-25 07:01 · First build: menu, HUD, view direction, input lock and mod manager
 <!-- commit: 3470c30 · kind: new -->
 
-- Utily's own interface following the Ore UI rules, with an API for HUD elements and pages of other mods.
+- Utily's own interface, with an API for HUD elements and pages of other mods.
 - **View direction**: set it exactly, save it and load it with a key.
 - **Input lock** for mouse and key input in the game.
 - **Mod manager** with Modrinth: search, details, install and updates.

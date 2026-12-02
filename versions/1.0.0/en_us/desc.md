@@ -1,6 +1,6 @@
 # Welcome to Utily
 
-Utily brings its own Ore UI style menu, a mod manager, themes and tools for every day.
+Utily brings its own menu, a mod manager, themes and tools for every day.
 
 ## New
 

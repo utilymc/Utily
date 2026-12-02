@@ -1,6 +1,6 @@
 # Utily API
 
-Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3. It has its own menu in Ore UI style, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Other mods can build on it through the Utily API.
+Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3. It has its own menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Other mods can build on it through the Utily API.
 
 This documentation is for mod developers. It describes API revision 10 (Utily 1.0.0).
 

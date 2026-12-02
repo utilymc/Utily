@@ -2,7 +2,7 @@ Utily 1.0.0 ist die erste Version. Diese Seite erklärt alles, was sie mitbringt
 
 ## Menü und Aussehen
 
-- Utily hat ein eigenes Menü im Stil von Minecrafts Ore UI: links eine Seitenleiste mit allen Seiten, in der Mitte der Inhalt, rechts die Details.
+- Utily hat ein eigenes Menü: links eine Seitenleiste mit allen Seiten, in der Mitte der Inhalt, rechts die Details.
 - Utily zeichnet seine Texte in einer eigenen Schrift, damit sie mit jedem Ressourcenpaket gleich aussehen.
 - Im Titelbildschirm ist Utily ein kleiner Symbol-Knopf neben den anderen Symbol-Knöpfen, im Pausenmenü sitzt er oben rechts. Beides funktioniert auch in LabyMod.
 - Ein **Suchfeld** oben in der Seitenleiste findet Seiten, HUD-Elemente, Themes und Tasten. Mods können eigene Treffer ergänzen.

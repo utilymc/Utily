@@ -1,6 +1,6 @@
 # Willkommen bei Utily
 
-Utily bringt sein eigenes Menü im Ore-UI-Stil mit, dazu einen Mod Manager, Themes und Werkzeuge für den Alltag.
+Utily bringt sein eigenes Menü mit, dazu einen Mod Manager, Themes und Werkzeuge für den Alltag.
 
 ## Neu
 
