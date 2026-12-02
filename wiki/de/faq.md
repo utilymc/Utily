@@ -46,3 +46,7 @@ Lesen: ja, über die [Inventar-API](inventory-api.md) (das eigene Inventar des S
 ## Lässt sich meine Mod ohne Neustart ein- und ausschalten?
 
 Oft ja. Siehe [Live-Engine](live-engine.md): was einen Neustart braucht und wie du das vermeidest.
+
+## Darf ich eine Mod veröffentlichen oder verkaufen, die Utilys API nutzt?
+
+Ja. Utily steht unter PolyForm Strict 1.0.0 mit einer zusätzlichen Erlaubnis für Mods, die seine API nutzen: Du darfst sie veröffentlichen, kostenlos oder kommerziell (Kosmetik zum Kaufen, eigene Werbung). Die Bedingungen: Deine Mod enthält Utily nicht und keinen Teil davon (das Jar, gegen das du kompilierst, gehört nicht in das, was du veröffentlichst), sie nutzt Utily nur über `dev.utily.api` und verändert es nicht, nichts, was sie verkauft oder bewirbt, läuft über Utily oder sperrt eine Utily-Funktion, sie schränkt Utily und seine Funktionen nicht ein, und sie gibt sich nicht als Teil von Utily aus. Der ganze Text steht oben in [LICENSE.md](https://github.com/utilymc/Utily/blob/main/LICENSE.md).

@@ -1,6 +1,6 @@
 # Utily API
 
-> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with an Ore UI styled menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 9) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
+> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with an Ore UI styled menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 10) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
 
 - Java packages: `dev.utily.api`, `dev.utily.api.hud`, `dev.utily.api.ui`, `dev.utily.api.ui.template`, `dev.utily.api.item`, `dev.utily.api.theme`, `dev.utily.api.notify`, `dev.utily.api.tooltip`, `dev.utily.api.keys`, `dev.utily.api.overlay`, `dev.utily.api.world`, `dev.utily.api.search`, `dev.utily.api.index`, `dev.utily.api.inventory`, `dev.utily.api.sandbox`.
 - Entry point: Fabric entrypoint `utily` implementing `dev.utily.api.UtilyPlugin`; or `UtilyApi.get()` after client init.
@@ -26,7 +26,7 @@
 - [Utily Sandbox](en/sandbox.md): Packs from JSON files (formulas, HUD, rules, counters, logs) and SandboxRegistry for mods (revision 6).
 - [Storage & Sync](en/storage.md): Where Utily keeps data, levels Single/Sync/Global, Sync profiles.
 - [Live engine](en/live-engine.md): Switching and adding mods without a restart, mixins at runtime, what needs a restart.
-- [API reference](en/reference.md): Every public type and method, revisions 1 to 9.
+- [API reference](en/reference.md): Every public type and method, revisions 1 to 10.
 - [FAQ](en/faq.md): Common questions.
 
 ## Optional

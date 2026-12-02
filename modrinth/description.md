@@ -29,9 +29,9 @@
 {preview_vid.3}
 
 - **Search, install and update** mods, resource packs, shaders, data packs and modpacks from Modrinth, with pictures, versions and the changes of every version.
-- **Switch mods on and off**, many of them **live, without a restart**. Utily's live engine even adds mods that use mixins while the game runs; when that is not possible, it tells you why and the mod waits for the next start.
+- **Switch mods on and off**, many of them **live, without a restart**. Utily's live engine even adds mods that use mixins while the game runs. Mods that add blocks or items, register keys of their own, change the game's access rules or bring their own libraries wait for the next start; Utily tells you why.
 - Mod details have the pages **About**, **Info** and **Versions**. Modrinth categories show as tags you can filter by.
-- **Settings of other mods** (Cloth Config, YACL and others) open as a page inside Utily, sorted into categories and saved on their own.
+- **Settings of other mods** (Cloth Config, YACL and others) open as a page inside Utily, sorted into categories and saved on their own. Those mods offer their settings through **Mod Menu**, so it needs to be installed.
 - Parts of a mod are listed under their mod; system mods (Minecraft, Fabric Loader, Fabric API) can't be switched off by accident.
 
 ![Profiles and modpacks](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-profiles.png)
@@ -48,8 +48,8 @@
 - Utily's elements and those of other mods in one list, each with a **preview**, its position, look and settings.
 - **Show elements where you need them**: in the chat, over inventories and containers, or in other menus.
 - **Colours** from the theme, colour tags or fixed colours, text with MiniMessage style tags (`<b>`, `<gold>`, `<#FF8800>`).
-- **Inventory elements** sit right next to your inventory or the open container.
-- **Command buttons**: one click sends one command, with placeholders like `{player}` or `{hand.id}`.
+- **Inventory elements** sit right next to your inventory or the open container (not in the creative inventory).
+- **Command buttons** next to inventories and containers: one click sends one command, with placeholders like `{player}` or `{hand.id}`.
 - A **notification feed** for messages from Utily and other mods, placed and styled like any element.
 
 ![Themes and texts](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-themes.png)
@@ -121,4 +121,4 @@ The documentation is in English and German: [Wiki and API docs](https://github.c
 - **Hotwire**: if it is installed too, Utily asks once which mod manager you want to use. You can change it later.
 - **Internet**: Utily talks to Modrinth for the mod manager and loads its release notes from [github.com/utilymc/Utily](https://github.com/utilymc/Utily). It sends no personal data.
 - **Languages**: English and German.
-- **License**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0): free for any noncommercial use; no redistribution, no changes or works based on it.
+- **License**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0): free for any noncommercial use; no redistribution, no changes or works based on it. Your own mods that use Utily's API are allowed, also commercial ones, as long as they don't contain or change Utily, nothing paid is tied to Utily and Utily isn't limited ([conditions](https://github.com/utilymc/Utily/blob/main/LICENSE.md)).

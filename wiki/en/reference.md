@@ -1,6 +1,6 @@
 # API reference
 
-Every public type of the Utily API, revision 9 (revisions 6 to 9 at the end). Explanations and examples are on the topic pages.
+Every public type of the Utily API, revision 10 (revisions 6 to 10 at the end). Explanations and examples are on the topic pages.
 
 ## dev.utily.api
 
@@ -17,7 +17,7 @@ Fabric entrypoint `utily`. Called on the client once the game has finished loadi
 | Member | Meaning |
 | --- | --- |
 | `static UtilyApi get()` | The running instance. Available after Utily's client initializer ran. |
-| `int revision()` | API revision, currently 5. |
+| `int revision()` | API revision, currently 10. |
 | `HudRegistry hud()` | HUD elements. |
 | `UiRegistry ui()` | Menu pages and screens. |
 | `void toast(String title, String text)` | Ore-styled notification. |
@@ -316,7 +316,7 @@ All `register` calls return a `Registration` (`unregister()`; `Registration.NONE
 | `Gfx` (new) | `itemLive`, `effectLive`, `entityLive`: render a thing now, without Utily Index's picture. `item` draws the picture when it is made. |
 | `UiRegistry` (new) | `groupPage(groupId, pageId)`: the page a category button shows in the content area. |
 
-## Revisions 6 to 9
+## Revisions 6 to 10
 
 | Type | Members |
 | --- | --- |
@@ -339,3 +339,4 @@ All `register` calls return a `Registration` (`unregister()`; `Registration.NONE
 | `ItemQuery` (9) | `of(text)`, `test(stack)`, `count(stacks)`, `find(stacks)`. |
 | `InventoryChange` (9) | `stack`, `delta`, `reason`, `place`, `id`, `key`, `gained`; `PICKUP`, `DROP`, `CRAFT`, `CONTAINER`, `BREAK`, `USE`, `OTHER`, `REASONS`. |
 | `ItemGrid`, `PageBuilder.SectionBuilder` (9) | `ItemGrid.stacks(supplier)`, `ItemGrid.tooltip(stack)`, `onClick`; `SectionBuilder.stacks(supplier, columns)`. |
+| `IndexRegistry.CustomItem` (10) | `model()` (the item model the server gave it), `customModelData()`, `seenIn()` (where it was seen). See [Utily Index](index-api.md). |

@@ -1,6 +1,6 @@
 # Utily API
 
-> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with an Ore UI styled menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 9) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
+> Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3 with an Ore UI styled menu, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Its API (revision 10) lets other mods add HUD elements built from themed building blocks, add menu pages and whole screens, show their settings in Utily, register as Utily addons, and hand dialogs, container overlays, notifications, tooltips, key actions, icons, world marks and search results to Utily; players choose and edit themes. Utily Index pictures every item, block, effect and mob on the player's computer and knows the ids of every supported Minecraft version. Mods can read the player's inventory (read only), follow item changes with a reason and give Utily Sandbox packs values and events.
 
 - Java packages: `dev.utily.api`, `dev.utily.api.hud`, `dev.utily.api.ui`, `dev.utily.api.ui.template`, `dev.utily.api.item`, `dev.utily.api.theme`, `dev.utily.api.notify`, `dev.utily.api.tooltip`, `dev.utily.api.keys`, `dev.utily.api.overlay`, `dev.utily.api.world`, `dev.utily.api.search`, `dev.utily.api.index`, `dev.utily.api.inventory`, `dev.utily.api.sandbox`.
 - Entry point: Fabric entrypoint `utily` implementing `dev.utily.api.UtilyPlugin`; or `UtilyApi.get()` after client init.
@@ -15,7 +15,7 @@
 
 Utily is a client-side Fabric mod for Minecraft 1.21.11 and 26.1 to 26.3. It has its own menu in Ore UI style, a HUD with a drag-and-drop editor, a mod manager and a settings view for other mods. Other mods can build on it through the Utily API.
 
-This documentation is for mod developers. It describes API revision 9 (Utily 1.0.0).
+This documentation is for mod developers. It describes API revision 10 (Utily 1.0.0).
 
 ## What the API can do
 
@@ -1927,6 +1927,7 @@ Utily puts the jar on the game's class path, tells Fabric Loader about it and ru
 | Redirects game code (`@Redirect`) | The same for redirected calls. |
 | Uses an injector Utily can't switch off live | Some third-party injectors. |
 | Changes access rules in the game | Access wideners only work at start. |
+| Adds its own keys | Fabric only takes new key mappings before the game's options exist. |
 | Its mixins can't go in while the game runs | A loaded class would change its shape in a way the JVM refuses: another superclass or interfaces, removed fields or methods, a new constructor, changed modifiers, a new abstract or synchronized method, or a method that overrides one of a superclass. |
 | Needs, bundles or breaks another mod | Its dependencies must run first; incompatible mods stay apart. |
 
@@ -1948,7 +1949,7 @@ When Hotwire is installed and chosen as the mod manager, Utily's engine stays of
 
 # API reference
 
-Every public type of the Utily API, revision 9 (revisions 6 to 9 at the end). Explanations and examples are on the topic pages.
+Every public type of the Utily API, revision 10 (revisions 6 to 10 at the end). Explanations and examples are on the topic pages.
 
 ## dev.utily.api
 
@@ -1965,7 +1966,7 @@ Fabric entrypoint `utily`. Called on the client once the game has finished loadi
 | Member | Meaning |
 | --- | --- |
 | `static UtilyApi get()` | The running instance. Available after Utily's client initializer ran. |
-| `int revision()` | API revision, currently 5. |
+| `int revision()` | API revision, currently 10. |
 | `HudRegistry hud()` | HUD elements. |
 | `UiRegistry ui()` | Menu pages and screens. |
 | `void toast(String title, String text)` | Ore-styled notification. |
@@ -2264,7 +2265,7 @@ All `register` calls return a `Registration` (`unregister()`; `Registration.NONE
 | `Gfx` (new) | `itemLive`, `effectLive`, `entityLive`: render a thing now, without Utily Index's picture. `item` draws the picture when it is made. |
 | `UiRegistry` (new) | `groupPage(groupId, pageId)`: the page a category button shows in the content area. |
 
-## Revisions 6 to 9
+## Revisions 6 to 10
 
 | Type | Members |
 | --- | --- |
@@ -2287,6 +2288,7 @@ All `register` calls return a `Registration` (`unregister()`; `Registration.NONE
 | `ItemQuery` (9) | `of(text)`, `test(stack)`, `count(stacks)`, `find(stacks)`. |
 | `InventoryChange` (9) | `stack`, `delta`, `reason`, `place`, `id`, `key`, `gained`; `PICKUP`, `DROP`, `CRAFT`, `CONTAINER`, `BREAK`, `USE`, `OTHER`, `REASONS`. |
 | `ItemGrid`, `PageBuilder.SectionBuilder` (9) | `ItemGrid.stacks(supplier)`, `ItemGrid.tooltip(stack)`, `onClick`; `SectionBuilder.stacks(supplier, columns)`. |
+| `IndexRegistry.CustomItem` (10) | `model()` (the item model the server gave it), `customModelData()`, `seenIn()` (where it was seen). See [Utily Index](index-api.md). |
 
 ---
 
@@ -2340,3 +2342,7 @@ Read: yes, through the [Inventory API](inventory-api.md) (the player's own inven
 ## Can my mod be switched on and off without a restart?
 
 Often, yes. See [Live engine](live-engine.md) for what needs a restart and how to avoid it.
+
+## May I publish or sell a mod that uses Utily's API?
+
+Yes. Utily is under PolyForm Strict 1.0.0 with an additional permission for mods that use its API: you may publish them, free or commercial (cosmetics for sale, advertising of your own). The conditions: your mod doesn't contain Utily or any part of it (keep the jar you compile against out of what you publish), it uses Utily only through `dev.utily.api` and doesn't change it, nothing it sells or advertises goes through Utily or locks a Utily feature, it doesn't limit Utily or its features, and it doesn't pretend to come from Utily. The full text is at the top of [LICENSE.md](https://github.com/utilymc/Utily/blob/main/LICENSE.md).
