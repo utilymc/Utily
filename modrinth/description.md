@@ -101,6 +101,20 @@ Mods can put their interface into Utily with its API (revision 10):
 
 The documentation is in English and German: [Wiki and API docs](https://github.com/utilymc/Utily/tree/main/wiki).
 
+## Roadmap
+
+![Utily roadmap: 1.0.0 out now, 1.1.0 planned](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/roadmap.png)
+
+Planned for **1.1.0**, the next update:
+
+- **Resource packs** and **worlds** get a manager and a workshop, like mods in the mod manager.
+- **CurseForge** next to Modrinth.
+- A **Utily Workshop** of its own to share and get themes and Sandbox packs, and a **new Sandbox UI**.
+- A **storage API for addons**, and **themes and texts in Sync** with the same storage levels as all settings.
+- An **offline screen** that tells you whether your internet or the service is down.
+
+Plans can change.
+
 ## Good to know
 
 - **Requirements**: Fabric Loader 0.17 or newer, Fabric API, Java 21 (Minecraft 1.21.11) or Java 25 (26.x). **Mod Menu** is optional; other mods' settings show inside Utily only with it.
