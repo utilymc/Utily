@@ -14,7 +14,12 @@
 
 [![One menu](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-menu.png)](https://utilymc.net/utily/roadmap/menu/)
 
+<details>
+<summary>Preview</summary>
+
 ![Utily's settings overview with one tile per area](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-menu.png)
+
+</details>
 
 - A **sidebar** with every page, the content in the middle and details on the right.
 - Utily draws its text in **its own font**, so it looks the same with every resource pack.
@@ -24,7 +29,12 @@
 
 [![Mod manager](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-mods.png)](https://utilymc.net/utily/roadmap/mods/)
 
+<details>
+<summary>Preview</summary>
+
 ![The mod manager with the installed mods](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-mods.png)
+
+</details>
 
 - **Search, install and update** mods, resource packs, shaders, data packs and modpacks from Modrinth, with pictures, versions and the changes of every version.
 - **Switch mods on and off**, many of them **live, without a restart**. Utily's live engine even adds mods that use mixins while the game runs. Mods that add blocks or items, register keys of their own, change the game's access rules or bring their own libraries wait for the next start; Utily tells you why.
@@ -34,7 +44,12 @@
 
 [![Profiles and modpacks](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-profiles.png)](https://utilymc.net/utily/roadmap/profiles/)
 
+<details>
+<summary>Preview</summary>
+
 ![Two saved profiles and the details of one](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-profiles.png)
+
+</details>
 
 - A **profile** is a saved set of mods, with Utily's settings if you like. Loading one switches mods live where it can.
 - Every profile can have **its own key**.
@@ -42,7 +57,12 @@
 
 [![HUD editor](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-hud.png)](https://utilymc.net/utily/roadmap/hud/)
 
+<details>
+<summary>Preview</summary>
+
 ![The HUD editor over the game world](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-hud.png)
+
+</details>
 
 - **Place every HUD element** by dragging: a grid of 2 to 32 pixels, snapping to other elements and the middle of the screen, arrow keys for single pixels.
 - Utily's elements and those of other mods in one list, each with a **preview**, its position, look and settings.
@@ -54,7 +74,12 @@
 
 [![Themes and texts](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-themes.png)](https://utilymc.net/utily/roadmap/themes/)
 
+<details>
+<summary>Preview</summary>
+
 ![The five built-in themes](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-themes.png)
+
+</details>
 
 - Five built-in themes: **Ore**, **Dark / OLED**, **Light**, **High contrast** and **Classic** (Minecraft's font with a shadow).
 - Make **your own themes** in a live editor: every colour, gap, the corner shape, the text shadow and the font.
@@ -63,7 +88,12 @@
 
 [![View, FOV and keys](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-view.png)](https://utilymc.net/utily/roadmap/view/)
 
+<details>
+<summary>Preview</summary>
+
 ![View direction, saved views and the steady field of view](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-view.png)
+
+</details>
 
 - **Field of view that stays put**: speed, slowness, sprinting, flying, water and lava no longer change it. The spyglass, zoom mods and (if you like) the bow still zoom.
 - **View direction**: set your view exactly, save directions and load them with a key.
@@ -72,7 +102,12 @@
 
 [![Utily Index](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-index.png)](https://utilymc.net/utily/roadmap/index/)
 
+<details>
+<summary>Preview</summary>
+
 ![The Utily Index with a picture of every item](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-index.png)
+
+</details>
 
 - Every **item, block, status effect and mob** of the game and of your mods, with the Minecraft versions each one exists in.
 - The **pictures are made on your computer** in the background and **follow your resource packs**: only what really changed is drawn again.
@@ -81,7 +116,12 @@
 
 [![Utily Sandbox](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-sandbox.png)](https://utilymc.net/utily/roadmap/sandbox/)
 
+<details>
+<summary>Preview</summary>
+
 ![The Sandbox page with an active pack](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-sandbox.png)
+
+</details>
 
 - Your own **HUD elements, trackers, counters and logs** from small JSON packs, without writing a mod.
 - **Formulas, variables, rules** (keys, chat lines, titles, broken blocks, picked up items …), counters with time windows, logs with CSV export, buttons and a page of their own.
@@ -90,7 +130,12 @@
 
 [![Inventory](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-inventory.png)](https://utilymc.net/utily/roadmap/inventory/)
 
+<details>
+<summary>Preview</summary>
+
 ![The last opened chest and the inventory as Utily reads them](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-inventory.png)
+
+</details>
 
 - Utily tells **why your items changed**: picked up, dropped, crafted, taken from a container, broken, used up.
 - **Container memory**: what was in the chests, barrels and shulker boxes you opened, per server, dimension and position. Only on your computer.
@@ -98,14 +143,24 @@
 
 [![Storage and Sync](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-storage.png)](https://utilymc.net/utily/roadmap/storage/)
 
+<details>
+<summary>Preview</summary>
+
 ![A Sync profile and where each area counts](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-storage.png)
+
+</details>
 
 - Choose per area whether settings count only in this game instance, in a **Sync profile** or everywhere on your computer.
 - Running instances take each other's changes over within a second. Daily backups included.
 
 [![Changelog](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-changelog.png)](https://utilymc.net/utily/roadmap/changelog/)
 
+<details>
+<summary>Preview</summary>
+
 ![The changelog of version 1.0.0](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-changelog.png)
+
+</details>
 
 - A **changelog** with a picture for every version and a **"What's new" popup** after an update.
 - **Details & history** shows everything about a version and every single change on the way to it.
