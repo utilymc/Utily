@@ -14,6 +14,8 @@
 
 [![One menu](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-menu.png)](https://utilymc.net/utily/roadmap/menu/)
 
+![Utily's settings overview with one tile per area](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-menu.png)
+
 - A **sidebar** with every page, the content in the middle and details on the right.
 - Utily draws its text in **its own font**, so it looks the same with every resource pack.
 - A **search field** finds pages, HUD elements, themes and keys. Other mods can add their own results.
@@ -21,6 +23,8 @@
 - The **settings** start with one tile per area and open each area as a page with foldable categories.
 
 [![Mod manager](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-mods.png)](https://utilymc.net/utily/roadmap/mods/)
+
+![The mod manager with the installed mods](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-mods.png)
 
 - **Search, install and update** mods, resource packs, shaders, data packs and modpacks from Modrinth, with pictures, versions and the changes of every version.
 - **Switch mods on and off**, many of them **live, without a restart**. Utily's live engine even adds mods that use mixins while the game runs. Mods that add blocks or items, register keys of their own, change the game's access rules or bring their own libraries wait for the next start; Utily tells you why.
@@ -30,11 +34,15 @@
 
 [![Profiles and modpacks](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-profiles.png)](https://utilymc.net/utily/roadmap/profiles/)
 
+![Two saved profiles and the details of one](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-profiles.png)
+
 - A **profile** is a saved set of mods, with Utily's settings if you like. Loading one switches mods live where it can.
 - Every profile can have **its own key**.
 - **Modrinth modpacks** install as a profile. Mods you already have are reused.
 
 [![HUD editor](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-hud.png)](https://utilymc.net/utily/roadmap/hud/)
+
+![The HUD editor over the game world](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-hud.png)
 
 - **Place every HUD element** by dragging: a grid of 2 to 32 pixels, snapping to other elements and the middle of the screen, arrow keys for single pixels.
 - Utily's elements and those of other mods in one list, each with a **preview**, its position, look and settings.
@@ -46,12 +54,16 @@
 
 [![Themes and texts](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-themes.png)](https://utilymc.net/utily/roadmap/themes/)
 
+![The five built-in themes](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-themes.png)
+
 - Five built-in themes: **Ore**, **Dark / OLED**, **Light**, **High contrast** and **Classic** (Minecraft's font with a shadow).
 - Make **your own themes** in a live editor: every colour, gap, the corner shape, the text shadow and the font.
 - The **HUD can have its own theme**. Themes export and import as small files to share with friends.
 - **Change any text of the game**, per language: Utily's, Minecraft's and other mods'.
 
 [![View, FOV and keys](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-view.png)](https://utilymc.net/utily/roadmap/view/)
+
+![View direction, saved views and the steady field of view](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-view.png)
 
 - **Field of view that stays put**: speed, slowness, sprinting, flying, water and lava no longer change it. The spyglass, zoom mods and (if you like) the bow still zoom.
 - **View direction**: set your view exactly, save directions and load them with a key.
@@ -60,12 +72,16 @@
 
 [![Utily Index](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-index.png)](https://utilymc.net/utily/roadmap/index/)
 
+![The Utily Index with a picture of every item](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-index.png)
+
 - Every **item, block, status effect and mob** of the game and of your mods, with the Minecraft versions each one exists in.
 - The **pictures are made on your computer** in the background and **follow your resource packs**: only what really changed is drawn again.
 - **Server items**: items with a model of their own that you see on a server are kept per server, with a picture, also when the server changes its pack for a new season. Filter by where you saw them, search with `cmd:` and `model:`.
 - Browse and search everything; a click copies the id.
 
 [![Utily Sandbox](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-sandbox.png)](https://utilymc.net/utily/roadmap/sandbox/)
+
+![The Sandbox page with an active pack](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-sandbox.png)
 
 - Your own **HUD elements, trackers, counters and logs** from small JSON packs, without writing a mod.
 - **Formulas, variables, rules** (keys, chat lines, titles, broken blocks, picked up items …), counters with time windows, logs with CSV export, buttons and a page of their own.
@@ -74,16 +90,22 @@
 
 [![Inventory](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-inventory.png)](https://utilymc.net/utily/roadmap/inventory/)
 
+![The last opened chest and the inventory as Utily reads them](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-inventory.png)
+
 - Utily tells **why your items changed**: picked up, dropped, crafted, taken from a container, broken, used up.
 - **Container memory**: what was in the chests, barrels and shulker boxes you opened, per server, dimension and position. Only on your computer.
 - Nothing can click or move items: mods and packs only read.
 
 [![Storage and Sync](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-storage.png)](https://utilymc.net/utily/roadmap/storage/)
 
+![A Sync profile and where each area counts](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-storage.png)
+
 - Choose per area whether settings count only in this game instance, in a **Sync profile** or everywhere on your computer.
 - Running instances take each other's changes over within a second. Daily backups included.
 
 [![Changelog](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/section-changelog.png)](https://utilymc.net/utily/roadmap/changelog/)
+
+![The changelog of version 1.0.0](https://raw.githubusercontent.com/utilymc/Utily/main/modrinth/images/preview-changelog.png)
 
 - A **changelog** with a picture for every version and a **"What's new" popup** after an update.
 - **Details & history** shows everything about a version and every single change on the way to it.
@@ -112,6 +134,7 @@ Planned for **1.1.0**, the next update:
 - A [**Utily Workshop**](https://utilymc.net/utily/roadmap/utily-workshop/) of its own to share and get themes and Sandbox packs, and a [**new Sandbox UI**](https://utilymc.net/utily/roadmap/sandbox-ui/).
 - A [**storage API for addons**](https://utilymc.net/utily/roadmap/storage-api/), and [**themes and texts in Sync**](https://utilymc.net/utily/roadmap/sync-themes/) with the same storage levels as all settings.
 - An [**offline screen**](https://utilymc.net/utily/roadmap/offline-screen/) that tells you whether your internet or the service is down.
+- A [**tutorial on the first start**](https://utilymc.net/utily/roadmap/tutorial/) that shows you around Utily right in the game.
 
 Plans can change. Every point in detail: [roadmap on the website](https://utilymc.net/utily/roadmap/).
 
@@ -122,4 +145,5 @@ Plans can change. Every point in detail: [roadmap on the website](https://utilym
 - **Internet**: Utily talks to Modrinth for the mod manager (searching, mod pages, downloads into your mods folder) and loads its release notes from [github.com/utilymc/Utily](https://github.com/utilymc/Utily). Pictures and video previews that a mod page shows are loaded from where that page points (for example GitHub or YouTube). Utily only downloads; it sends no personal data and uploads nothing.
 - **Website**: [utilymc.net](https://utilymc.net/utily/) with the [roadmap](https://utilymc.net/utily/roadmap/), the [changelog](https://utilymc.net/utily/changelog/) and the [wiki](https://utilymc.net/utily/wiki/).
 - **Languages**: English and German.
+- **Pictures**: all preview pictures on this page are taken in the game with GUI scale 2.
 - **License**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0): free for any noncommercial use; no redistribution, no changes or works based on it. Your own mods that use Utily's API are allowed, also commercial ones, as long as they don't contain or change Utily, nothing paid is tied to Utily and Utily isn't limited ([conditions](https://github.com/utilymc/Utily/blob/main/LICENSE.md)).
